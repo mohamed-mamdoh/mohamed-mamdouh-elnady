@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#f4faf9" />
 <meta name="description" content="Mohamed Mamdouh Elnady (محمد ممدوح النادي) — Data Analyst in Makkah, Saudi Arabia, specializing in Excel, SQL &amp; Power BI. محلل بيانات في مكة المكرمة متخصص في Excel وSQL وPower BI وذكاء الأعمال." />
 <meta name="keywords" content="Mohamed Mamdouh Elnady, محمد ممدوح النادي, Data Analyst Makkah, Data Analyst Saudi Arabia, محلل بيانات مكة المكرمة, محلل بيانات السعودية, Excel, SQL, Power BI, Business Intelligence, ذكاء الأعمال, تحليل البيانات" />
 <meta name="author" content="Mohamed Mamdouh Elnady" />
@@ -839,6 +840,201 @@
     .hero-orbs,.glass-mini{display:none}
     .card,.fact,.skill,.job-card,.cert,.contact-card{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
   }
+
+  /* ---------- Clear light glass (always light, even in dark mode) ---------- */
+  :root{
+    color-scheme:light;
+    --navy:#0f3d3a; --navy-2:#14524c; --navy-3:#0b8578;
+    --teal:#0b8578; --teal-bright:#12b5a5; --teal-soft:#dcf3ef;
+    --sand:#c8a86a; --sand-soft:#f6efdd;
+    --bg:#f4faf9; --surface:rgba(255,255,255,.62); --surface-2:rgba(255,255,255,.55);
+    --ink:#12303a; --muted:#47616c; --line:rgba(11,133,120,.20);
+    --glass:rgba(255,255,255,.50);
+    --glass-strong:rgba(255,255,255,.74);
+    --glass-border:rgba(255,255,255,.75);
+    --glass-highlight:rgba(255,255,255,.9);
+    --shadow:0 22px 50px rgba(18,80,76,.13);
+    --shadow-sm:0 8px 26px rgba(18,80,76,.09);
+  }
+  html{background:#f7fcfb}
+  body{
+    color:var(--ink);
+    background:
+      radial-gradient(920px 560px at 96% -6%,rgba(94,220,205,.34),transparent 62%),
+      radial-gradient(820px 540px at -14% 16%,rgba(243,222,182,.42),transparent 64%),
+      radial-gradient(800px 560px at 110% 54%,rgba(178,236,226,.38),transparent 62%),
+      radial-gradient(760px 540px at -12% 90%,rgba(250,232,200,.36),transparent 62%),
+      linear-gradient(180deg,#fcfffe,#f2faf8 38%,#fbf8f1 72%,#f4faf9);
+  }
+  body::before{opacity:.10}
+  header{
+    background:rgba(255,255,255,.52);
+    border-bottom:1px solid rgba(255,255,255,.8);
+    box-shadow:0 6px 24px rgba(18,80,76,.06);
+  }
+  .brand .mark{background:#fff;border-color:rgba(255,255,255,.95);
+    box-shadow:0 0 0 2px rgba(18,181,165,.45),0 10px 24px rgba(18,80,76,.16)}
+  .brand:hover .mark{border-color:#fff;box-shadow:0 0 0 2px rgba(200,168,106,.65),0 10px 24px rgba(18,80,76,.16)}
+  nav.main a{color:#3d5a64}
+  nav.main a:hover{color:var(--teal);background:rgba(255,255,255,.65)}
+  .lang,.menu-btn{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.85)}
+  .lang button{color:#47616c}
+  .lang button[aria-pressed="true"]{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(11,133,120,.30)}
+  .mobile-nav a{border-bottom-color:rgba(11,133,120,.14)}
+
+  /* Hero: clear glass over the pastel backdrop, no dark panel */
+  .hero{
+    color:var(--ink);
+    background:
+      radial-gradient(760px 440px at 90% -12%,rgba(94,220,205,.30),transparent 62%),
+      radial-gradient(600px 400px at -8% 112%,rgba(243,222,182,.38),transparent 62%),
+      linear-gradient(155deg,rgba(255,255,255,.42),rgba(255,255,255,.10) 55%,rgba(220,243,239,.28));
+    border-bottom:1px solid rgba(255,255,255,.8);
+  }
+  .hero::after{background-image:var(--report-tile);opacity:.12}
+  .hero::before,[dir="rtl"] .hero::before{
+    background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 46%,rgba(255,255,255,.22));
+  }
+  .hero .dots{opacity:.20;background-image:radial-gradient(rgba(11,133,120,.28) 1.2px,transparent 1.3px)}
+  .hero-orbs .o1{background:rgba(94,220,205,.42)}
+  .hero-orbs .o2{background:rgba(243,222,182,.50)}
+  .hero-orbs .o3{background:rgba(178,236,226,.46)}
+  .avail{background:rgba(255,255,255,.62);border-color:rgba(18,181,165,.45);color:#07685e;
+    box-shadow:inset 0 1px 0 #fff,0 8px 20px rgba(18,80,76,.08)}
+  .avail i{background:#0b9a8c}
+  .hero h1{color:var(--ink)}
+  .hero .role{color:var(--teal)}
+  .hero .role .sep{color:#a67c3f}
+  .hero .intro{color:#33525d}
+  .hero .place{color:#47616c}
+  .btn-primary{background:linear-gradient(145deg,#12a594,#087f72);color:#fff;
+    box-shadow:0 14px 30px rgba(11,133,120,.30),inset 0 1px 0 rgba(255,255,255,.45)}
+  .btn-primary:hover{background:linear-gradient(145deg,#17bda9,#0b8578)}
+  .btn-ghost,.btn-outline{
+    background:rgba(255,255,255,.58);color:var(--ink);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(18,80,76,.09);
+  }
+  .btn-ghost:hover,.btn-outline:hover{border-color:rgba(18,181,165,.65);color:#07685e;background:rgba(255,255,255,.78)}
+  .btn-navy{background:linear-gradient(145deg,#12a594,#087f72);color:#fff;
+    box-shadow:0 14px 30px rgba(11,133,120,.28)}
+  .btn-navy:hover{background:linear-gradient(145deg,#17bda9,#0b8578)}
+  .portrait .frame{
+    background:#fff;border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 30px 64px rgba(18,80,76,.22),0 0 0 6px rgba(255,255,255,.35),0 18px 48px rgba(94,220,205,.28);
+  }
+  .portrait::before{border-color:rgba(200,168,106,.9)}
+  .chip-float,.glass-mini{
+    background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.48));
+    border:1px solid rgba(255,255,255,.95);color:var(--ink);
+    box-shadow:0 16px 34px rgba(18,80,76,.15),inset 0 1px 0 #fff;
+  }
+  .chip-float b{color:#07685e}
+  .glass-mini .gm-label small{color:#47616c}
+  .gm-ring .track{stroke:rgba(11,133,120,.16)}
+  .gm-ring .arc{stroke:#0b9a8c}
+  .gm-ring .arc2{stroke:#c8a86a}
+  .gm-chart i{background:linear-gradient(180deg,#2ec9b8,#0b9a8c)}
+
+  /* Sections & cards: frosted clear glass */
+  #skills,#certifications,#contact{
+    background:linear-gradient(180deg,rgba(255,255,255,.40),rgba(255,255,255,.10));
+    border-block:1px solid rgba(255,255,255,.75);
+  }
+  .card,.fact,.skill,.job-card,.cert,.contact-card{
+    background:linear-gradient(145deg,rgba(255,255,255,.74),rgba(255,255,255,.46));
+    border:1px solid rgba(255,255,255,.88);
+    box-shadow:var(--shadow-sm),inset 0 1px 0 #fff;
+  }
+  .skill:hover,.cert:hover,.contact-card:hover{
+    border-color:rgba(18,181,165,.55);
+    box-shadow:0 18px 38px rgba(18,80,76,.14),inset 0 1px 0 #fff;
+  }
+  .skill .ic{
+    background:linear-gradient(145deg,rgba(220,243,239,.95),rgba(255,255,255,.65));
+    color:#07685e;border:1px solid rgba(255,255,255,.95);
+    box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(18,80,76,.08);
+  }
+  .fact .ic,.contact-card .ic{background:rgba(220,243,239,.85);color:#07685e}
+  .tag,.job .when{background:rgba(220,243,239,.85);color:#07685e}
+  .job::before{background:#fff}
+  .meter i{background:rgba(255,255,255,.65);border-color:rgba(11,133,120,.22)}
+  .cert .badge{background:rgba(246,239,221,.9);color:#8a6830;border-color:rgba(200,168,106,.65)}
+  .dash-asof{background:rgba(255,255,255,.62);border-color:rgba(200,168,106,.55)}
+
+  /* Projects & dashboard: light frosted glass, dark text */
+  .projects-panel,.dash-panel{
+    color:var(--ink);
+    background:
+      radial-gradient(620px 340px at 94% -6%,rgba(94,220,205,.32),transparent 60%),
+      radial-gradient(520px 320px at -6% 108%,rgba(243,222,182,.40),transparent 60%),
+      linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.42) 52%,rgba(220,243,239,.52));
+    border:1px solid rgba(255,255,255,.92);
+    box-shadow:0 26px 56px rgba(18,80,76,.15),inset 0 1px 0 #fff;
+  }
+  .projects-panel::before,.dash-panel::before{background-image:var(--report-tile);opacity:.09}
+  .projects-panel h3{color:var(--ink)}
+  .projects-panel p{color:#33525d}
+  .focus{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.95);color:var(--ink);
+    box-shadow:inset 0 1px 0 #fff}
+  .focus i{background:#c8a86a}
+  .kpi,.dash-card,.acct{
+    color:var(--ink);
+    background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.50));
+    border:1px solid rgba(255,255,255,.95);
+    box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(18,80,76,.08);
+  }
+  .kpi:hover,.kpi.active,.acct:hover,.acct.active{
+    border-color:rgba(18,181,165,.65);background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(220,243,239,.72));
+    box-shadow:0 16px 34px rgba(18,80,76,.15),inset 0 1px 0 #fff;
+  }
+  .kpi .kic,.acct .aic,.dash-detail .dic{background:rgba(220,243,239,.92);color:#07685e}
+  .kpi-num{color:var(--ink)}
+  .kpi-label{color:#47616c}
+  .dash-card h3,.companies h3,.dash-detail h3,.acct h3{color:var(--ink)}
+  .dash-card .dsub{color:#47616c}
+  .bar-row{color:var(--ink)}
+  .bar-row:hover,.bar-row.active{background:rgba(220,243,239,.75)}
+  .bar-top .bval{color:#07685e}
+  .bar-top .bval small{color:#47616c}
+  .bar-track{background:rgba(11,133,120,.14)}
+  [data-tip]::after{background:rgba(255,255,255,.94);color:var(--ink);
+    border-color:rgba(18,181,165,.55);box-shadow:0 10px 24px rgba(18,80,76,.16)}
+  .donut-center b{color:var(--ink)}
+  .donut-center span{color:#47616c}
+  .legend button{
+    color:var(--ink);background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.95);
+    box-shadow:inset 0 1px 0 #fff;
+  }
+  .legend button:hover,.legend button.active{border-color:rgba(18,181,165,.65);background:rgba(220,243,239,.85)}
+  .legend .lval{color:#07685e}
+  .dash-detail{
+    background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.54));
+    border:1px solid rgba(18,181,165,.40);
+    box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(18,80,76,.08);
+  }
+  .dash-detail p{color:#33525d}
+  .companies .chip{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.95);color:var(--ink);
+    box-shadow:inset 0 1px 0 #fff}
+  .companies .chip:hover{border-color:rgba(200,168,106,.75);background:rgba(246,239,221,.85)}
+  .acct h3 svg{color:#a67c3f}
+  .acct p{color:#47616c}
+
+  /* Footer: light glass too */
+  footer{
+    color:#47616c;
+    background:linear-gradient(150deg,rgba(255,255,255,.66),rgba(220,243,239,.42));
+    border-top:1px solid rgba(255,255,255,.85);
+    backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+  }
+  footer::before{background-image:var(--report-tile);opacity:.08}
+  .foot .fname{color:var(--ink)}
+  .foot nav a{color:#3d5a64}
+  .foot nav a:hover{color:#07685e}
+  @media print{
+    body,.hero,footer{background:#fff}
+    .projects-panel,.dash-panel,.kpi,.dash-card,.acct{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+  }
 </style>
 </head>
 <body>
@@ -1367,10 +1563,10 @@ var DASH_METRICS = [
   {key:'skills', pct:6}
 ];
 var DASH_DONUT = [
-  {key:'companies', color:'#17c9b8'},
-  {key:'certs', color:'#d9c49a'},
-  {key:'groups', color:'#5b8dd9'},
-  {key:'alerts', color:'#3a6ea8'}
+  {key:'companies', color:'#0b9a8c'},
+  {key:'certs', color:'#d9b878'},
+  {key:'groups', color:'#62bfb2'},
+  {key:'alerts', color:'#a67c3f'}
 ];
 var DASH_SKILL_BARS = [
   {key:'skillExcel', name:'Excel', pct:92, level:{ar:'قوي', en:'Strong'}},
