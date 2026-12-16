@@ -1803,73 +1803,63 @@
     body.lang-fading header,body.lang-fading main,body.lang-fading footer{opacity:1;transform:none}
   }
 
-  /* ---------- Visitor counter dashboard (under the dashboards) ---------- */
-  .visitors-section{padding:22px 0 72px}
-  .visitors-card{
-    position:relative;overflow:hidden;display:flex;align-items:center;gap:24px;flex-wrap:wrap;
-    border-radius:26px;padding:30px 34px;
-    background:linear-gradient(145deg,var(--glass-strong),var(--glass));
-    border:1px solid var(--glass-border);
-    backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%);
-    box-shadow:var(--shadow),inset 0 1px 0 var(--glass-highlight);
-    transition:background-color .6s ease,border-color .6s ease,color .6s ease,box-shadow .6s ease,transform .35s cubic-bezier(.22,.8,.3,1)}
-  .visitors-card:hover{transform:translateY(-3px);border-color:rgba(18,181,165,.55)}
-  .visitors-card::before{
-    content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
-    background-image:var(--report-tile);background-size:600px 600px;background-position:82% 20%}
-  .visitors-card>*{position:relative;z-index:1}
+  /* ---------- Visitors dashboard (under the dashboards) ---------- */
+  .visitors-section{padding:64px 0 72px}
+  .visitors-panel{padding:30px}
+  .visitors-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;position:relative}
+  .visitors-main-card{
+    display:flex;flex-direction:column;justify-content:center;gap:4px;
+    background:rgba(23,201,184,.10);border:1px solid rgba(79,227,210,.45);
+    border-radius:18px;padding:28px;min-height:210px}
+  .visitors-main-top{display:flex;align-items:center;gap:14px}
   .visitors-icon{
-    width:74px;height:74px;flex:none;border-radius:22px;display:grid;place-items:center;
-    background:linear-gradient(145deg,rgba(23,201,184,.22),rgba(11,133,120,.14));
-    border:1px solid rgba(18,181,165,.45);color:#07685e;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 26px rgba(11,133,120,.18)}
-  .visitors-icon svg{width:36px;height:36px}
-  .visitors-card.counted .visitors-icon{animation:liveRing 2.6s ease-out infinite}
-  .visitors-main{min-width:min(240px,100%)}
+    width:54px;height:54px;flex:none;border-radius:16px;display:grid;place-items:center;
+    background:rgba(23,201,184,.18);border:1px solid rgba(79,227,210,.45);color:var(--teal-bright)}
+  .visitors-icon svg{width:28px;height:28px}
+  .visitors-label{font-family:"Cairo",sans-serif;font-weight:800;font-size:21px;color:#8ff0e2}
   .visitors-num{
-    font-family:"Cairo",sans-serif;font-weight:900;line-height:1.05;
-    font-size:clamp(46px,7vw,68px);color:var(--ink);font-variant-numeric:tabular-nums;
-    transition:color .6s ease}
-  .visitors-label{font-family:"Cairo",sans-serif;font-weight:800;font-size:20px;color:#07685e;margin-top:2px}
-  .visitors-sub{margin:2px 0 0;color:var(--muted);font-weight:600;font-size:15px}
-  .visitors-live{
-    margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;flex:none;
-    font-weight:800;font-size:13.5px;color:#07685e;
-    background:rgba(220,243,239,.85);border:1px solid rgba(18,181,165,.45);
-    padding:7px 16px;border-radius:999px}
-  .visitors-live i{width:9px;height:9px;border-radius:50%;background:var(--teal);flex:none;
-    box-shadow:0 0 0 0 rgba(23,201,184,.55);animation:pulse 2.2s infinite}
-  .visitors-bars{display:flex;align-items:flex-end;gap:6px;height:56px;flex:none;margin-inline-start:6px}
-  .visitors-bars i{width:13px;border-radius:5px 5px 2px 2px;transform-origin:bottom;
-    background:linear-gradient(180deg,var(--teal-bright),var(--teal));
-    animation:visitorBar 2.6s ease-in-out infinite alternate}
-  .visitors-bars i:nth-child(1){height:34%;animation-delay:0s}
-  .visitors-bars i:nth-child(2){height:55%;animation-delay:.35s;background:linear-gradient(180deg,#e6d3a8,#c8a86a)}
-  .visitors-bars i:nth-child(3){height:44%;animation-delay:.7s}
-  .visitors-bars i:nth-child(4){height:74%;animation-delay:1.05s}
-  .visitors-bars i:nth-child(5){height:100%;animation-delay:1.4s;background:linear-gradient(180deg,#e6d3a8,#c8a86a)}
-  @keyframes visitorBar{from{transform:scaleY(.72)}to{transform:scaleY(1)}}
-  html[data-theme="night"] .visitors-card{
-    background:linear-gradient(150deg,rgba(16,48,62,.68),rgba(10,36,48,.52) 52%,rgba(11,80,86,.48));
-    border-color:rgba(159,220,214,.28);
-    box-shadow:0 26px 56px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14)}
-  html[data-theme="night"] .visitors-card:hover{border-color:rgba(79,227,210,.60)}
-  html[data-theme="night"] .visitors-card::before{background-image:var(--report-tile-dark);opacity:.15}
-  html[data-theme="night"] .visitors-icon{color:var(--teal-bright);border-color:rgba(79,227,210,.45);
-    background:rgba(23,201,184,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 26px rgba(0,0,0,.35)}
-  html[data-theme="night"] .visitors-label{color:var(--teal-bright)}
-  html[data-theme="night"] .visitors-live{color:#8ff0e2;background:rgba(13,47,58,.62);border-color:rgba(79,227,210,.45)}
-  @media (max-width:640px){
-    .visitors-section{padding:14px 0 56px}
-    .visitors-card{gap:16px;padding:24px 22px}
-    .visitors-icon{width:60px;height:60px;border-radius:18px}
-    .visitors-icon svg{width:30px;height:30px}
-    .visitors-bars{display:none}
-    .visitors-live{margin-inline-start:0}
+    font-family:"Cairo",sans-serif;font-weight:900;line-height:1.05;color:#fff;
+    font-size:clamp(64px,9vw,96px);font-variant-numeric:tabular-nums}
+  .visitors-sub{margin:0;color:#b9cbde;font-weight:600;font-size:15px}
+  .visitors-side{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+  .visitors-tile{
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+    border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+  .visitors-tile-label{color:#9fb6cd;font-weight:700;font-size:14.5px}
+  .visitors-tile-num{
+    font-family:"Cairo",sans-serif;font-weight:900;font-size:38px;line-height:1.15;color:#fff;
+    font-variant-numeric:tabular-nums}
+  .visitors-tile-num.sand{color:var(--sand)}
+  .visitors-progress-card{
+    position:relative;margin-top:16px;background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px 22px}
+  .visitors-progress-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .visitors-progress-label{font-family:"Cairo",sans-serif;font-weight:800;font-size:16.5px;color:#fff}
+  .visitors-progress-pct{
+    font-family:"Cairo",sans-serif;font-weight:900;font-size:26px;color:var(--teal-bright);
+    font-variant-numeric:tabular-nums}
+  .visitors-track{
+    height:14px;border-radius:99px;background:rgba(255,255,255,.12);
+    margin-top:12px;overflow:hidden}
+  .visitors-fill{
+    display:block;height:100%;width:0;border-radius:99px;position:relative;overflow:hidden;
+    background:linear-gradient(90deg,var(--teal),var(--teal-bright));
+    transition:width 1.5s cubic-bezier(.22,.8,.3,1)}
+  .visitors-progress-scale{
+    display:flex;justify-content:space-between;gap:14px;margin-top:8px;
+    color:#9fb6cd;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums}
+  @media (max-width:760px){
+    .visitors-section{padding:48px 0 56px}
+    .visitors-panel{padding:22px 18px}
+    .visitors-grid{grid-template-columns:1fr}
+    .visitors-main-card{min-height:0;padding:24px 22px}
+    .visitors-side{grid-template-rows:none;grid-template-columns:1fr 1fr}
+    .visitors-tile{padding:16px}
+    .visitors-tile-num{font-size:30px}
+    .visitors-tile-label{font-size:13px}
   }
   @media (prefers-reduced-motion: reduce){
-    .visitors-bars i,.visitors-live i,.visitors-card.counted .visitors-icon{animation:none!important}
-    .visitors-card{transition:none}
+    .visitors-fill{transition:none}
   }
   @media print{.visitors-section{display:none}}
 </style>
@@ -2122,20 +2112,45 @@
     </div>
   </section>
 
-  <!-- VISITOR COUNTER -->
-  <section class="section visitors-section" id="visitors" aria-label="Visitors / زوار الموقع">
+  <!-- VISITORS DASHBOARD -->
+  <section class="section visitors-section" id="visitors" aria-label="Visitors dashboard / داشبورد الزوار">
     <div class="wrap">
-      <div class="visitors-card" id="visitorsCard">
-        <span class="visitors-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>
-        </span>
-        <div class="visitors-main">
-          <div class="visitors-num" id="visitorsNum" aria-live="polite">—</div>
-          <div class="visitors-label" data-i18n="visitorsLabel">Visitors</div>
-          <p class="visitors-sub" data-i18n="visitorsSub">Total visits to this portfolio</p>
+      <div class="sec-head">
+        <span class="kicker" data-i18n="visitorsKicker">Visitors</span>
+        <h2 data-i18n="visitorsTitle">Visitors Dashboard</h2>
+        <p data-i18n="visitorsSub">How many people have visited this portfolio in total.</p>
+      </div>
+      <div class="dash-panel visitors-panel" id="visitorsCard">
+        <div class="visitors-grid">
+          <div class="visitors-main-card">
+            <div class="visitors-main-top">
+              <span class="visitors-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <span class="visitors-label" data-i18n="visitorsLabel">Total Visitors</span>
+            </div>
+            <div class="visitors-num" id="visitorsNum" aria-live="polite">—</div>
+            <p class="visitors-sub" data-i18n="visitorsNote">Each visit is counted once per session</p>
+          </div>
+          <div class="visitors-side">
+            <div class="visitors-tile">
+              <span class="visitors-tile-label" data-i18n="visitorsMilestone">Next milestone</span>
+              <span class="visitors-tile-num" id="visitorsMilestone">—</span>
+            </div>
+            <div class="visitors-tile">
+              <span class="visitors-tile-label" data-i18n="visitorsRemaining">Visitors to the milestone</span>
+              <span class="visitors-tile-num sand" id="visitorsRemaining">—</span>
+            </div>
+          </div>
         </div>
-        <span class="visitors-live"><i aria-hidden="true"></i><span data-i18n="visitorsLive">Live</span></span>
-        <span class="visitors-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="visitors-progress-card">
+          <div class="visitors-progress-top">
+            <span class="visitors-progress-label" data-i18n="visitorsProgress">Progress to the next milestone</span>
+            <span class="visitors-progress-pct" id="visitorsPct">—</span>
+          </div>
+          <div class="visitors-track" aria-hidden="true"><span class="visitors-fill" id="visitorsFill"></span></div>
+          <div class="visitors-progress-scale" aria-hidden="true"><span>0</span><span id="visitorsScaleEnd">—</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -2235,7 +2250,7 @@ var T = {
     projCta:'تابعني على GitHub',
     contactKicker:'تواصل معي', contactTitle:'لنبنِ شيئًا من الأرقام',
     contactSub:'من مكة المكرمة — اختر وسيلة التواصل الأنسب لك.',
-    visitorsLabel:'زوار الموقع', visitorsSub:'إجمالي عدد زيارات هذا الموقع', visitorsLive:'مباشر',
+    visitorsKicker:'الزوار', visitorsTitle:'داشبورد الزوار', visitorsSub:'كم شخصًا زار هذا الموقع في المجمل.', visitorsLabel:'إجمالي الزوار', visitorsNote:'تُحتسب كل زيارة مرة واحدة في الجلسة', visitorsMilestone:'الهدف القادم', visitorsRemaining:'زائر متبقٍ للهدف', visitorsProgress:'التقدم نحو الهدف القادم',
     viewCert:'فتح على Google Drive', featuredCert:'الشهادة الأبرز'
   },
   en:{
@@ -2267,7 +2282,7 @@ var T = {
     projCta:'Follow me on GitHub',
     contactKicker:'Contact', contactTitle:'Let’s build something from the numbers',
     contactSub:'Based in Makkah — pick whichever channel suits you best.',
-    visitorsLabel:'Visitors', visitorsSub:'Total visits to this portfolio', visitorsLive:'Live',
+    visitorsKicker:'Visitors', visitorsTitle:'Visitors Dashboard', visitorsSub:'How many people have visited this portfolio in total.', visitorsLabel:'Total Visitors', visitorsNote:'Each visit is counted once per session', visitorsMilestone:'Next milestone', visitorsRemaining:'Visitors to the milestone', visitorsProgress:'Progress to the next milestone',
     viewCert:'Open on Google Drive', featuredCert:'Featured certificate'
   }
 };
@@ -3067,24 +3082,49 @@ document.addEventListener('keydown', function(e){
   }, {passive:true});
 })();
 
-/* ---------- Visitor counter: real total, counted once per session ----------
+/* ---------- Visitors dashboard: real total, counted once per session ----------
    Free no-key counter (Abacus). First load in a session increments via /hit;
-   later loads in the same session only read via /get. If the service is
-   unreachable the card shows a dash — never an invented number. */
+   later loads in the same session only read via /get. The milestone,
+   remaining and progress figures are calculated from that total only.
+   If the service is unreachable the dashboard shows dashes — never an
+   invented number. */
 (function(){
   var card = document.getElementById('visitorsCard');
   var numEl = document.getElementById('visitorsNum');
   if (!card || !numEl) return;
+  var milestoneEl = document.getElementById('visitorsMilestone');
+  var remainingEl = document.getElementById('visitorsRemaining');
+  var pctEl = document.getElementById('visitorsPct');
+  var fillEl = document.getElementById('visitorsFill');
+  var scaleEndEl = document.getElementById('visitorsScaleEnd');
   var target = null, inView = false, animated = false, token = 0;
+  var MILESTONES = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
 
   function fmt(n){ return n.toLocaleString('en-US'); }
+  function milestoneFor(total){
+    for (var i = 0; i < MILESTONES.length; i++){
+      if (total < MILESTONES[i]) return MILESTONES[i];
+    }
+    return Math.ceil((total + 1) / 1000000) * 1000000;
+  }
+  function render(total, milestone, remaining, pct){
+    numEl.textContent = fmt(total);
+    if (milestoneEl) milestoneEl.textContent = fmt(milestone);
+    if (remainingEl) remainingEl.textContent = fmt(remaining);
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (scaleEndEl) scaleEndEl.textContent = fmt(milestone);
+  }
   function animate(){
     if (animated || target === null || !inView) return;
     animated = true;
-    card.classList.add('counted');
+    var milestone = milestoneFor(target);
+    var remaining = milestone - target;
+    var pctExact = Math.min(100, (target / milestone) * 100);
+    var pct = Math.round(pctExact);
     var myToken = ++token;
+    if (fillEl) fillEl.style.width = pctExact + '%';
     if (prefersReducedMotion() || !window.requestAnimationFrame){
-      numEl.textContent = fmt(target);
+      render(target, milestone, remaining, pct);
       return;
     }
     var start = null, dur = 1500;
@@ -3093,11 +3133,13 @@ document.addEventListener('keydown', function(e){
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
       var eased = 1 - Math.pow(1 - p, 3);
-      numEl.textContent = fmt(Math.round(target * eased));
+      var current = Math.round(target * eased);
+      render(current, milestone, milestone - current,
+             Math.round((current / milestone) * 100));
       if (p < 1) requestAnimationFrame(step);
-      else numEl.textContent = fmt(target);
+      else render(target, milestone, remaining, pct);
     }
-    numEl.textContent = '0';
+    render(0, milestone, milestone, 0);
     requestAnimationFrame(step);
   }
 
@@ -3112,10 +3154,10 @@ document.addEventListener('keydown', function(e){
           inView = false;
           animated = false;
           token++;
-          card.classList.remove('counted');
+          if (fillEl) fillEl.style.width = '0';
         }
       });
-    }, {threshold: 0.35}).observe(card);
+    }, {threshold: 0.25}).observe(card);
   } else {
     inView = true;
   }
