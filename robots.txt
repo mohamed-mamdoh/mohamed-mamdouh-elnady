@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mohamed-mamdoh.github.io/mohamed-mamdouh-elnady/sitemap.xml
