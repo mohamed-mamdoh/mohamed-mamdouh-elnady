@@ -1,19 +1,21 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="light">
+<html lang="en" dir="ltr" data-theme="night" style="background:#071923;color-scheme:dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#f4faf9" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#071923" />
 <script>
-/* Night/Light: saved choice wins, otherwise default Light (clear glass). */
+/* Defaults on first visit: English + Night. A saved visitor choice wins. */
 (function(){
-  var theme = 'light';
+  var theme = 'night';
   try {
     var saved = window.localStorage.getItem('mme-theme');
     if (saved === 'night' || saved === 'light') theme = saved;
   } catch (e) {}
   document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.background = theme === 'night' ? '#071923' : '#f7fcfb';
+  document.documentElement.style.colorScheme = theme === 'night' ? 'dark' : 'light';
   try {
     var savedLang = window.localStorage.getItem('mme-lang');
     var startLang = (savedLang === 'ar' || savedLang === 'en') ? savedLang : 'en';
@@ -37,8 +39,8 @@
 <meta property="og:url" content="https://mohamed-mamdoh.github.io/mohamed-mamdouh-elnady/" />
 <meta property="og:image" content="https://mohamed-mamdoh.github.io/mohamed-mamdouh-elnady/assets/mohamed-mamdouh.jpg" />
 <meta property="og:image:alt" content="Mohamed Mamdouh Elnady (محمد ممدوح النادي), Data Analyst in Makkah, Saudi Arabia" />
-<meta property="og:locale" content="ar_SA" />
-<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="ar_SA" />
 <meta property="profile:first_name" content="Mohamed" />
 <meta property="profile:last_name" content="Elnady" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -1760,10 +1762,10 @@
       <button type="button" id="btnAr" aria-pressed="false">العربية</button>
       <button type="button" id="btnEn" aria-pressed="true">EN</button>
     </div>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Night / الوضع الليلي">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="true" aria-label="Light">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
-      <span class="theme-label" id="themeLabel">Night</span>
+      <span class="theme-label" id="themeLabel">Light</span>
     </button>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -2534,6 +2536,8 @@ var theme = (document.documentElement.getAttribute('data-theme') === 'night') ? 
 function applyTheme(next, save){
   theme = (next === 'night') ? 'night' : 'light';
   document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.background = theme === 'night' ? '#071923' : '#f7fcfb';
+  document.documentElement.style.colorScheme = theme === 'night' ? 'dark' : 'light';
   var btn = document.getElementById('themeToggle');
   var label = document.getElementById('themeLabel');
   if (btn){
