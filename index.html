@@ -6,18 +6,18 @@
 <meta name="color-scheme" content="dark light" />
 <meta name="theme-color" content="#071923" />
 <script>
-/* Defaults on first visit: English + Night. A saved visitor choice wins. */
+/* Default for everyone: English + Night. Storage keys bumped to v2 so any older saved Arabic/Light choice is ignored once; choices made from now on save under the v2 keys. */
 (function(){
   var theme = 'night';
   try {
-    var saved = window.localStorage.getItem('mme-theme');
+    var saved = window.localStorage.getItem('mme-theme-v2');
     if (saved === 'night' || saved === 'light') theme = saved;
   } catch (e) {}
   document.documentElement.setAttribute('data-theme', theme);
   document.documentElement.style.background = theme === 'night' ? '#071923' : '#f7fcfb';
   document.documentElement.style.colorScheme = theme === 'night' ? 'dark' : 'light';
   try {
-    var savedLang = window.localStorage.getItem('mme-lang');
+    var savedLang = window.localStorage.getItem('mme-lang-v2');
     var startLang = (savedLang === 'ar' || savedLang === 'en') ? savedLang : 'en';
     document.documentElement.lang = startLang;
     document.documentElement.dir = startLang === 'ar' ? 'rtl' : 'ltr';
@@ -2528,7 +2528,7 @@ function playDashboard(){
 }
 var lang = 'en';
 try {
-  var savedLangChoice = window.localStorage.getItem('mme-lang');
+  var savedLangChoice = window.localStorage.getItem('mme-lang-v2');
   if (savedLangChoice === 'ar' || savedLangChoice === 'en') lang = savedLangChoice;
 } catch (e) {}
 var theme = (document.documentElement.getAttribute('data-theme') === 'night') ? 'night' : 'light';
@@ -2554,7 +2554,7 @@ function applyTheme(next, save){
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', theme === 'night' ? '#071923' : '#f4faf9');
   if (save){
-    try { window.localStorage.setItem('mme-theme', theme); } catch (e) {}
+    try { window.localStorage.setItem('mme-theme-v2', theme); } catch (e) {}
   }
 }
 
@@ -2627,8 +2627,8 @@ function render(){
 }
 
 function blurAfterPointer(e){ if (e.detail > 0 && e.currentTarget) e.currentTarget.blur(); }
-document.getElementById('btnAr').addEventListener('click', function(e){ lang = 'ar'; try { window.localStorage.setItem('mme-lang', lang); } catch (err) {} render(); blurAfterPointer(e); });
-document.getElementById('btnEn').addEventListener('click', function(e){ lang = 'en'; try { window.localStorage.setItem('mme-lang', lang); } catch (err) {} render(); blurAfterPointer(e); });
+document.getElementById('btnAr').addEventListener('click', function(e){ lang = 'ar'; try { window.localStorage.setItem('mme-lang-v2', lang); } catch (err) {} render(); blurAfterPointer(e); });
+document.getElementById('btnEn').addEventListener('click', function(e){ lang = 'en'; try { window.localStorage.setItem('mme-lang-v2', lang); } catch (err) {} render(); blurAfterPointer(e); });
 document.getElementById('themeToggle').addEventListener('click', function(e){
   applyTheme(theme === 'night' ? 'light' : 'night', true);
   blurAfterPointer(e);
