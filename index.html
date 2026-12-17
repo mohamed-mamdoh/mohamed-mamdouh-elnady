@@ -2064,6 +2064,25 @@ img,svg,video,canvas{max-width:100%}
 .wrap{width:min(1140px,100% - 32px)}
 :where(.hero-grid,.about-grid,.skills-grid,.duo,.certs-grid,.kpi-grid,.dash-charts,.contact-grid,.ring-grid,.journey-cols,.visitors-grid,.learning-grid,.bar)>*{min-width:0}
 :where(p,h1,h2,h3,li,a,span){overflow-wrap:break-word}
+/* Header: never let nav shrink under its links (that caused Contact to slide under the language toggle on laptops) */
+header .wrap{width:min(1400px,100% - 32px)}
+header .wrap.bar{flex-wrap:nowrap}
+header .bar>*{flex:none;min-width:auto}
+header nav.main{flex:none}
+@media(max-width:1500px){
+ header .wrap{width:min(1400px,100% - 24px)}
+ header .wrap.bar{gap:8px}
+ header .brand{gap:9px}
+ header .brand .mark{width:42px;height:42px}
+ header .brand .bname{font-size:15px}
+ header .brand .bname small{font-size:11px}
+ header nav.main{gap:1px}
+ header nav.main a{font-size:13.5px;padding:8px 6px;min-height:42px}
+ header nav.main a[href="#contact"]{padding-inline:12px}
+ header .lang button{padding:7px 10px;font-size:13px;min-height:36px}
+ header .theme-toggle{padding:8px 10px;min-width:44px;justify-content:center}
+ header .theme-toggle .theme-label{display:none}
+}
 @media(max-width:1180px){nav.main{display:none}.menu-btn{display:grid}.lang{margin-inline-start:auto}}
 @media(max-width:640px){.wrap{width:calc(100% - 28px)}.bar{gap:8px}.brand .mark{width:42px;height:42px}.brand .bname{font-size:15px}.lang button{padding:8px 11px}.theme-toggle{padding:8px 11px}.theme-label{display:none}.section{padding-top:54px}}
 @media(max-width:400px){.brand .bname small{display:none}.lang button{padding:7px 9px;font-size:13px}.theme-toggle{padding:7px 9px}.menu-btn{width:40px;height:40px}}
