@@ -1978,6 +1978,84 @@
     .learn-track i{animation:none;inset-inline-start:29%}
     section.in-view .learn-card{animation:none}
   }
+
+  /* ---------- Contrast audit 2026-12-17: no same-colour text/borders in either theme ---------- */
+  /* White text on the bright teal gradient was ~1.6-2.6:1; dark text is readable in both themes. */
+  nav.main a[href="#contact"],.to-top{color:#04231f!important}
+  /* WhatsApp / first contact card: darken the gradient so white text stays readable. */
+  .contact-card:first-child{background:linear-gradient(150deg,#0b9a8c,#087f72 62%,#065f55)}
+  .wa-float{background:linear-gradient(145deg,rgba(11,154,140,.96),rgba(6,95,85,.96))}
+  ::selection{background:#0b8578;color:#fff}
+  html[data-theme="night"] ::selection{background:#4fe3d2;color:#04231f}
+
+  /* Light theme: visitors dashboard was built with dark-theme colours
+     (white / #8ff0e2 / #b9cbde text on white glass = invisible). */
+  html:not([data-theme="night"]) .visitors-main-card{background:rgba(255,255,255,.74);border-color:rgba(11,133,120,.38)}
+  html:not([data-theme="night"]) .visitors-icon{background:#dcf3ef;border-color:rgba(11,133,120,.40);color:#07685e}
+  html:not([data-theme="night"]) .visitors-label{color:#07685e}
+  html:not([data-theme="night"]) .visitors-num{color:var(--ink)}
+  html:not([data-theme="night"]) .visitors-sub{color:#47616c}
+  html:not([data-theme="night"]) .visitors-tile,
+  html:not([data-theme="night"]) .visitors-progress-card{background:rgba(255,255,255,.74);border-color:rgba(11,133,120,.26)}
+  html:not([data-theme="night"]) .visitors-tile-label{color:#47616c}
+  html:not([data-theme="night"]) .visitors-tile-num{color:var(--ink)}
+  html:not([data-theme="night"]) .visitors-tile-num.sand{color:#8a6830}
+  html:not([data-theme="night"]) .visitors-progress-label{color:var(--ink)}
+  html:not([data-theme="night"]) .visitors-progress-pct{color:#07685e}
+  html:not([data-theme="night"]) .visitors-track{background:rgba(11,133,120,.18)}
+  html:not([data-theme="night"]) .visitors-fill{background:linear-gradient(90deg,#0b8578,#12a594)}
+  html:not([data-theme="night"]) .visitors-progress-scale{color:#47616c}
+
+  /* Light theme: white borders on white glass were invisible. */
+  html:not([data-theme="night"]) header{border-bottom-color:rgba(11,133,120,.20)}
+  html:not([data-theme="night"]) .brand .mark{border-color:rgba(11,133,120,.38)}
+  html:not([data-theme="night"]) .brand:hover .mark{border-color:rgba(138,104,48,.75)}
+  html:not([data-theme="night"]) .lang,
+  html:not([data-theme="night"]) .menu-btn,
+  html:not([data-theme="night"]) .theme-toggle,
+  html:not([data-theme="night"]) .btn-ghost,
+  html:not([data-theme="night"]) .btn-outline{border-color:rgba(11,133,120,.32)}
+  html:not([data-theme="night"]) .card,
+  html:not([data-theme="night"]) .fact,
+  html:not([data-theme="night"]) .skill,
+  html:not([data-theme="night"]) .job-card,
+  html:not([data-theme="night"]) .cert,
+  html:not([data-theme="night"]) .contact-card{border-color:rgba(11,133,120,.24)}
+  html:not([data-theme="night"]) .kpi,
+  html:not([data-theme="night"]) .dash-card,
+  html:not([data-theme="night"]) .acct,
+  html:not([data-theme="night"]) .dash-detail,
+  html:not([data-theme="night"]) .focus,
+  html:not([data-theme="night"]) .companies .chip,
+  html:not([data-theme="night"]) .legend button{border-color:rgba(11,133,120,.28)}
+  html:not([data-theme="night"]) .chip-float,
+  html:not([data-theme="night"]) .glass-mini{border-color:rgba(11,133,120,.30)}
+  html:not([data-theme="night"]) .portrait .frame{border-color:rgba(11,133,120,.32)}
+  html:not([data-theme="night"]) .meter i{background:rgba(11,133,120,.12);border-color:rgba(11,133,120,.34)}
+  html:not([data-theme="night"]) .meter i.on{background:#0b8578;border-color:#0b8578}
+
+  /* Light theme: small teal/gold text and chart strokes darkened to pass on light glass. */
+  html:not([data-theme="night"]) .sec-head .kicker,
+  html:not([data-theme="night"]) .about-card strong,
+  html:not([data-theme="night"]) .duo .sub,
+  html:not([data-theme="night"]) .cert-issuer,
+  html:not([data-theme="night"]) .cert-open,
+  html:not([data-theme="night"]) .cert a.view,
+  html:not([data-theme="night"]) .learning-skills .ls-label,
+  html:not([data-theme="night"]) .cert-progress-note,
+  html:not([data-theme="night"]) .hero-contact-link,
+  html:not([data-theme="night"]) .mobile-nav a.active,
+  html:not([data-theme="night"]) .mobile-nav a[href="#contact"]{color:#07685e}
+  html:not([data-theme="night"]) .acct h3 svg{color:#8a6830}
+  html:not([data-theme="night"]) .bar-fill.sand{background:linear-gradient(90deg,#a67c3f,#c8a86a)}
+  html:not([data-theme="night"]) .ring-card.sand .ring-arc{stroke:#a67c3f}
+  html:not([data-theme="night"]) .gm-ring .arc2{stroke:#a67c3f}
+
+  html:not([data-theme="night"]) .btn-primary,
+  html:not([data-theme="night"]) .btn-navy{background:linear-gradient(145deg,#087f72,#065f55)}
+  html:not([data-theme="night"]) .btn-primary:hover,
+  html:not([data-theme="night"]) .btn-navy:hover{background:linear-gradient(145deg,#0b9a8c,#087f72)}
+  html:not([data-theme="night"]) .lang button[aria-pressed="true"]{background:#087f72}
 </style>
 </head>
 <body>
@@ -2526,6 +2604,42 @@
 :host([data-theme="light"]) .overlay{background:rgba(20,50,55,.45)}
 :host([data-theme="light"]) .fields{opacity:.55}
 @media(max-width:760px){.collabRoot{border-radius:26px}.wrap{padding:26px 14px 40px}}
+
+/* Contrast audit 2026-12-17 */
+.x{color:#fff}
+.workLine{background:linear-gradient(90deg,rgba(8,127,114,.96),rgba(6,95,85,.96) 45%,rgba(138,104,48,.97))}
+.links a{background:linear-gradient(90deg,#087f72,#065f55)}
+:host([data-theme="light"]) .company .name{color:#7a5c22}
+:host([data-theme="light"]) .pill{background:rgba(255,255,255,.90)!important;color:#7a5c22!important;border-color:rgba(154,122,63,.60)!important}
+:host([data-theme="light"]) .featuredTag,
+:host([data-theme="light"]) .badge{background:linear-gradient(90deg,#e8d3a1,#c8a86a);color:#241a08}
+:host([data-theme="light"]) .badge.sec{background:rgba(11,122,110,.13);color:#07685e}
+:host([data-theme="light"]) .stat{border-color:rgba(11,122,110,.24)}
+:host([data-theme="light"]) .stat span{color:#46606e}
+:host([data-theme="light"]) .bar{background:rgba(11,122,110,.20)}
+:host([data-theme="light"]) .bar i{background:linear-gradient(90deg,#0b7a6e,#9a7a3f)}
+:host([data-theme="light"]) .secondary .lbl,
+:host([data-theme="light"]) .secondary .sub2,
+:host([data-theme="light"]) .note{color:#46606e}
+:host([data-theme="light"]) .secCard:nth-child(1){--acc:#0b7a6e}
+:host([data-theme="light"]) .secCard:nth-child(2){--acc:#1d6fb8}
+:host([data-theme="light"]) .secCard:nth-child(3){--acc:#9a7a3f}
+:host([data-theme="light"]) .secCard:nth-child(4){--acc:#c25e1e}
+:host([data-theme="light"]) .tap{color:#07685e}
+:host([data-theme="light"]) .card:hover .tap,
+:host([data-theme="light"]) .secCard:hover .tap{background:rgba(11,122,110,.13)}
+:host([data-theme="light"]) .hint b,
+:host([data-theme="light"]) .role{color:#07685e}
+:host([data-theme="light"]) .fact small{color:#46606e}
+:host([data-theme="light"]) .chips span{background:rgba(11,122,110,.11);border-color:rgba(11,122,110,.28);color:var(--ink)}
+:host([data-theme="light"]) .links a.ghost{color:#7a5c22;border-color:rgba(154,122,63,.65)}
+:host([data-theme="light"]) .bg .horizon{background:linear-gradient(180deg,transparent,rgba(220,243,239,.60) 82%)}
+:host([data-theme="light"]) .bg .stars{opacity:.10}
+:host([data-theme="light"]) .fields .fieldLbl{fill:#07685e}
+:host([data-theme="light"]) .fields .fieldLbl[fill="#e8d3a1"]{fill:#86662a}
+:host([data-theme="light"]) .fields .chipTxt{fill:#065f55}
+:host([data-theme="light"]) .fields .floatChip rect{fill:rgba(255,255,255,.80);stroke:rgba(11,122,110,.60)}
+:host([data-theme="light"]) .fields .nodeLine{stroke:rgba(11,122,110,.62)}
 </style>
           <div class="collabRoot"><div class="bg" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div><div class="grid"></div><div class="stars"></div><div class="particles"><i style="left:4%;animation-duration:17s;animation-delay:-2s;--sway:3vw"></i><i style="left:11%;animation-duration:22s;animation-delay:-9s;--sway:-2vw"></i><i style="left:18%;animation-duration:15s;animation-delay:-5s;--sway:4vw"></i><i style="left:26%;animation-duration:20s;animation-delay:-12s;--sway:-3vw"></i><i style="left:33%;animation-duration:16s;animation-delay:-1s;--sway:2vw"></i><i style="left:41%;animation-duration:23s;animation-delay:-7s;--sway:-4vw"></i><i style="left:48%;animation-duration:18s;animation-delay:-14s;--sway:3vw"></i><i style="left:55%;animation-duration:21s;animation-delay:-4s;--sway:-2vw"></i><i style="left:62%;animation-duration:15s;animation-delay:-10s;--sway:4vw"></i><i style="left:69%;animation-duration:19s;animation-delay:-3s;--sway:-3vw"></i><i style="left:76%;animation-duration:22s;animation-delay:-13s;--sway:2vw"></i><i style="left:82%;animation-duration:16s;animation-delay:-6s;--sway:-4vw"></i><i style="left:88%;animation-duration:20s;animation-delay:-11s;--sway:3vw"></i><i style="left:93%;animation-duration:17s;animation-delay:-8s;--sway:-2vw"></i><i style="left:7%;animation-duration:24s;animation-delay:-15s;--sway:2vw"></i><i style="left:58%;animation-duration:25s;animation-delay:-16s;--sway:-3vw"></i></div><canvas id="particles"></canvas><div class="beam b1"></div><div class="beam b2"></div><svg class="skyline" viewBox="0 0 1440 320" preserveAspectRatio="none"><defs><pattern id="win" width="26" height="30" patternUnits="userSpaceOnUse"><rect x="6" y="8" width="7" height="9" fill="rgba(232,211,161,.55)"/><rect x="17" y="20" width="6" height="8" fill="rgba(120,230,215,.4)"/></pattern></defs><path d="M0 320V210h70V150h55v80h45V110h60v70h50V70h70v130h55V140h65v60h50V95h75v105h55V160h60V85h70v115h50V130h65v70h55V105h70v95h50V150h60v60h55V120h70v90h50V170h65v150z" fill="#061a24"/><path d="M0 320V210h70V150h55v80h45V110h60v70h50V70h70v130h55V140h65v60h50V95h75v105h55V160h60V85h70v115h50V130h65v70h55V105h70v95h50V150h60v60h55V120h70v90h50V170h65v150z" class="winGlow" fill="url(#win)" opacity=".8"/><g stroke="rgba(232,211,161,.75)" stroke-width="5" fill="none"><path d="M1120 320V60M1120 60h190M1120 60l-70 55M1310 60v58"/></g><rect x="1296" y="118" width="28" height="20" fill="rgba(232,211,161,.85)"/><circle class="beacon" cx="1120" cy="52" r="7" fill="#ffd98a"/><g stroke="rgba(120,230,215,.6)" stroke-width="4" fill="none"><path d="M215 320V95M215 95h150M215 95l-55 45M365 95v46"/></g><rect x="353" y="141" width="24" height="17" fill="rgba(120,230,215,.8)"/><circle class="beacon" cx="215" cy="88" r="6" fill="#8ff5e6" style="animation-delay:-1.4s"/></svg><div class="fields"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
 <!-- Mohamed: data analysis dashboard, charts, KPIs (teal, left) -->
@@ -3380,8 +3494,8 @@ var DASH_METRICS = [
 ];
 var DASH_DONUT = [
   {key:'certData', color:'#0b9a8c'},
-  {key:'certProgramming', color:'#d9b878'},
-  {key:'certTeaching', color:'#62bfb2'}
+  {key:'certProgramming', color:'#b98f4e'},
+  {key:'certTeaching', color:'#2a9d8f'}
 ];
 var DASH_SKILL_BARS = [
   {key:'skillExcel', name:'Excel', pct:92, level:{ar:'قوي', en:'Strong'}},
