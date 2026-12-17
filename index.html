@@ -2087,6 +2087,9 @@ header nav.main{flex:none}
 @media(max-width:640px){.wrap{width:calc(100% - 28px)}.bar{gap:8px}.brand .mark{width:42px;height:42px}.brand .bname{font-size:15px}.lang button{padding:8px 11px}.theme-toggle{padding:8px 11px}.theme-label{display:none}.section{padding-top:54px}}
 @media(max-width:400px){.brand .bname small{display:none}.lang button{padding:7px 9px;font-size:13px}.theme-toggle{padding:7px 9px}.menu-btn{width:40px;height:40px}}
 @media(min-width:1600px){.wrap{width:min(1240px,100% - 64px)}}
+/* Tablet/small-laptop menu: nav hides <=1180 but an older rule hid
+   .mobile-nav >=881, so the hamburger did nothing at 881-1180. */
+@media(min-width:881px) and (max-width:1180px){.mobile-nav.shown{display:block!important}}
 </style>
 </head>
 <body>
@@ -2684,6 +2687,11 @@ header nav.main{flex:none}
 :host([data-theme="light"]) .fields .floatChip{opacity:.45!important}
 .fields .nodeLine{opacity:.35}
 .collabTitle,.workLine,.hint,.pill{position:relative;z-index:3}
+/* Small screens: badges/pill never exceed the card, grids shrink cleanly */
+.pill,.featuredTag,.badge{max-width:100%}
+.secGrid,.facts{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.facts{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+@media(max-width:400px){.pill{letter-spacing:.08em;padding:9px 16px;font-size:12px}.stats{gap:10px}.stat{padding:14px 6px}}
 </style>
           <div class="collabRoot"><div class="bg" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div><div class="grid"></div><div class="stars"></div><div class="particles"><i style="left:4%;animation-duration:17s;animation-delay:-2s;--sway:3vw"></i><i style="left:11%;animation-duration:22s;animation-delay:-9s;--sway:-2vw"></i><i style="left:18%;animation-duration:15s;animation-delay:-5s;--sway:4vw"></i><i style="left:26%;animation-duration:20s;animation-delay:-12s;--sway:-3vw"></i><i style="left:33%;animation-duration:16s;animation-delay:-1s;--sway:2vw"></i><i style="left:41%;animation-duration:23s;animation-delay:-7s;--sway:-4vw"></i><i style="left:48%;animation-duration:18s;animation-delay:-14s;--sway:3vw"></i><i style="left:55%;animation-duration:21s;animation-delay:-4s;--sway:-2vw"></i><i style="left:62%;animation-duration:15s;animation-delay:-10s;--sway:4vw"></i><i style="left:69%;animation-duration:19s;animation-delay:-3s;--sway:-3vw"></i><i style="left:76%;animation-duration:22s;animation-delay:-13s;--sway:2vw"></i><i style="left:82%;animation-duration:16s;animation-delay:-6s;--sway:-4vw"></i><i style="left:88%;animation-duration:20s;animation-delay:-11s;--sway:3vw"></i><i style="left:93%;animation-duration:17s;animation-delay:-8s;--sway:-2vw"></i><i style="left:7%;animation-duration:24s;animation-delay:-15s;--sway:2vw"></i><i style="left:58%;animation-duration:25s;animation-delay:-16s;--sway:-3vw"></i></div><canvas id="particles"></canvas><div class="beam b1"></div><div class="beam b2"></div><svg class="skyline" viewBox="0 0 1440 320" preserveAspectRatio="none"><defs><pattern id="win" width="26" height="30" patternUnits="userSpaceOnUse"><rect x="6" y="8" width="7" height="9" fill="rgba(232,211,161,.55)"/><rect x="17" y="20" width="6" height="8" fill="rgba(120,230,215,.4)"/></pattern></defs><path d="M0 320V210h70V150h55v80h45V110h60v70h50V70h70v130h55V140h65v60h50V95h75v105h55V160h60V85h70v115h50V130h65v70h55V105h70v95h50V150h60v60h55V120h70v90h50V170h65v150z" fill="#061a24"/><path d="M0 320V210h70V150h55v80h45V110h60v70h50V70h70v130h55V140h65v60h50V95h75v105h55V160h60V85h70v115h50V130h65v70h55V105h70v95h50V150h60v60h55V120h70v90h50V170h65v150z" class="winGlow" fill="url(#win)" opacity=".8"/><g stroke="rgba(232,211,161,.75)" stroke-width="5" fill="none"><path d="M1120 320V60M1120 60h190M1120 60l-70 55M1310 60v58"/></g><rect x="1296" y="118" width="28" height="20" fill="rgba(232,211,161,.85)"/><circle class="beacon" cx="1120" cy="52" r="7" fill="#ffd98a"/><g stroke="rgba(120,230,215,.6)" stroke-width="4" fill="none"><path d="M215 320V95M215 95h150M215 95l-55 45M365 95v46"/></g><rect x="353" y="141" width="24" height="17" fill="rgba(120,230,215,.8)"/><circle class="beacon" cx="215" cy="88" r="6" fill="#8ff5e6" style="animation-delay:-1.4s"/></svg><div class="fields"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
 <!-- Mohamed: data analysis dashboard, charts, KPIs (teal, left) -->
@@ -3017,7 +3025,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 
 // Fields background fit: portrait 'meet' keeps both DATA and CONSTRUCTION sides visible
 (function(){const f=root.querySelector('.fields svg');if(!f)return;
- function fit(){f.setAttribute('preserveAspectRatio',innerWidth<760?'xMidYMin meet':'xMidYMid slice')}
+ function fit(){f.setAttribute('preserveAspectRatio',innerWidth<=760?'xMidYMin meet':'xMidYMid slice')}
  fit();addEventListener('resize',fit);})();
 
 /* Follow site language + theme toggles (html lang/dir/data-theme) */
