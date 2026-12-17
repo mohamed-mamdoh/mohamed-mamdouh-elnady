@@ -2796,12 +2796,12 @@ badgeAr:"خبرة سابقة",
  chips:["Sales","Accounts","Retail","Reporting"],
  links:[["bimokook.com ↗","https://bimokook.com/"],["Instagram ↗","https://www.instagram.com/bimokook.sa","ghost"],["Google ↗","https://share.google/tWVFiRVHwyhjldfxG","ghost"]]},
 {id:"towebia",name:"Towebia",ar:"توبيا",badge:"PREVIOUS EXPERIENCE · خبرة سابقة",
- facts:[["المدة · DURATION","2021 – 2023"],["الدور · ROLE","Mobile Developer"],["المكان · LOCATION","Cairo, Egypt"],["القطاع · SECTOR","Software / Mobile Apps"]],
+ facts:[["المدة · DURATION","Jan 2021 – Jan 2024 · 3 years"],["الدور · ROLE","Mobile Developer"],["المكان · LOCATION","Cairo, Egypt"],["القطاع · SECTOR","Software / Mobile Apps"]],
  about:"A software company where Mohamed worked as a Mobile Developer after his training — the foundation of his Flutter/Android background before moving into data.",
  did:["Worked as a Mobile Developer after training, including on the Gannah Hospitals app.","Built with Flutter/Android, APIs and Firebase — shipping real products."],
  place:["Software development company with a mobile-apps focus.","His earlier apps also covered chat, news, to-do, Islami and shop projects."],
 badgeAr:"خبرة سابقة",
- factsAr:[["المدة","2021 – 2023"],["الدور","مطور موبايل (Mobile Developer)"],["المكان","القاهرة، مصر"],["القطاع","برمجيات / تطبيقات موبايل"]],
+ factsAr:[["المدة","يناير 2021 – يناير 2024 · 3 سنوات"],["الدور","مطور موبايل (Mobile Developer)"],["المكان","القاهرة، مصر"],["القطاع","برمجيات / تطبيقات موبايل"]],
  aboutAr:"شركة برمجيات عمل فيها محمد كمطور موبايل بعد التدريب — أساس خبرته في Flutter وAndroid قبل الانتقال إلى البيانات.",
  didAr:["العمل كمطور موبايل بعد التدريب، ومنه تطبيق مستشفيات الجنة (Gannah Hospitals).","البناء بـ Flutter وAndroid وواجهات API وFirebase — وإطلاق منتجات حقيقية."],
  placeAr:["شركة تطوير برمجيات تركز على تطبيقات الموبايل.","شملت تطبيقاته المبكرة أيضًا مشاريع محادثة وأخبار ومهام وإسلامي ومتجر."],
@@ -3438,9 +3438,9 @@ var JOBS = [
        desc:'دعم عمليات المبيعات والحسابات وتنظيم السجلات والبيانات اليومية للمصنع.'},
    en:{title:'Sales & Accounts Assistant', org:'Elite Block & Concrete Factory — Hafar Al-Batin', when:'Jan – Jun 2025',
        desc:'Supporting sales and accounting operations and organizing the factory’s daily records and data.'}},
-  {ar:{title:'مطور تطبيقات موبايل', org:'Towebia — القاهرة', when:'2021 – 2023',
+  {ar:{title:'مطور تطبيقات موبايل', org:'Towebia — القاهرة', when:'يناير 2021 – يناير 2024',
        desc:'تطوير تطبيقات موبايل بـ Flutter وAndroid، ومنها تطبيق مستشفيات الجنة — تجربة تقنية بنت أساسًا قويًا في التعامل مع البيانات والأنظمة.'},
-   en:{title:'Mobile Developer', org:'Towebia — Cairo', when:'2021 – 2023',
+   en:{title:'Mobile Developer', org:'Towebia — Cairo', when:'Jan 2021 – Jan 2024',
        desc:'Developing mobile apps with Flutter and Android, including the Gannah Hospitals app — a technical foundation for working with data and systems.'}}
 ];
 
@@ -3506,9 +3506,9 @@ var DASH = {
   expElite:{icon:'building', display:{ar:'2025', en:'2025'},
     ar:['مساعد مبيعات وحسابات — حفر الباطن','مصنع النخبة للبلوك والخرسانة، يناير – يونيو 2025: دعم المبيعات والحسابات وتنظيم السجلات اليومية.'],
     en:['Sales & Accounts Assistant — Hafar Al-Batin','Elite Block & Concrete Factory, Jan – Jun 2025: supporting sales and accounting and organizing daily records.']},
-  expMobile:{icon:'layers', display:{ar:'2021 – 2023', en:'2021 – 2023'},
-    ar:['مطور تطبيقات موبايل — القاهرة','Towebia، 2021 – 2023: اشتغلت بعد التدريب في تطوير تطبيقات Flutter وAndroid، ومنها تطبيق مستشفيات الجنة.'],
-    en:['Mobile Developer — Cairo','Towebia, 2021 – 2023: worked after training on Flutter and Android app development, including the Gannah Hospitals app.']},
+  expMobile:{icon:'layers', display:{ar:'يناير 2021 – يناير 2024', en:'Jan 2021 – Jan 2024'},
+    ar:['مطور تطبيقات موبايل — القاهرة','Towebia، يناير 2021 – يناير 2024: اشتغلت بعد التدريب في تطوير تطبيقات Flutter وAndroid، ومنها تطبيق مستشفيات الجنة.'],
+    en:['Mobile Developer — Cairo','Towebia, Jan 2021 – Jan 2024: worked after training on Flutter and Android app development, including the Gannah Hospitals app.']},
   certData:{icon:'dash', value:2, display:'2',
     ar:['بيانات وذكاء أعمال','وثيقتان من Tharaa Training: شهادة معسكر تحليل البيانات وذكاء الأعمال (60 ساعة) وخطاب التوصية.'],
     en:['Data & business intelligence','Two documents from Tharaa Training: the Data Analysis & BI Bootcamp certificate (60 hours) and the recommendation letter.']},
@@ -3632,7 +3632,7 @@ function renderDashboard(){
   /* Career trend line, oldest role first; dots select the same detail as the bars. */
   var trendPts = DASH_METRICS.slice().reverse().map(function(m, i){
     return {key:m.key, x:26 + i * 82, y:Math.round(66 - m.pct * 0.48),
-      year:dashDisplay(m.key).split(' ')[0]};
+      year:(dashDisplay(m.key).match(/\d{4}/)||[''])[0]};
   });
   var linePts = trendPts.map(function(pt){ return pt.x + ',' + pt.y; }).join(' ');
   document.getElementById('trendChart').innerHTML =
