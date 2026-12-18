@@ -259,7 +259,7 @@
   @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(23,201,184,0)}100%{box-shadow:0 0 0 0 rgba(23,201,184,0)}}
   .hero h1{font-size:clamp(38px,6vw,62px);font-weight:900;margin:20px 0 6px;color:#fff}
   .hero .role{font-family:"Cairo",sans-serif;font-size:clamp(19px,3vw,26px);font-weight:700;color:var(--teal-bright);margin:0}
-  .hero .role .sep{color:var(--sand)}
+  .hero .role .sep{color:var(--sand);margin-inline:.15em}
   .hero .intro{color:#c3d4e6;font-size:18px;max-width:34em;margin:18px 0 0}
   .hero .place{display:flex;align-items:center;gap:8px;color:#9fb6cd;font-weight:600;margin-top:16px;font-size:15.5px}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -1559,7 +1559,8 @@
   .wa-float:hover{transform:translateY(-3px) scale(1.03);
     box-shadow:0 20px 40px rgba(11,133,120,.48),inset 0 1px 0 rgba(255,255,255,.5)}
   .wa-float:active{transform:scale(.97)}
-  .wa-float.hide{opacity:0;transform:translateY(14px);pointer-events:none}
+  .wa-float.hide{opacity:0;transform:translateY(14px);pointer-events:none;visibility:hidden}
+  @media (max-width:760px){.wa-float{inset-inline-start:12px;padding:10px 14px;font-size:13.5px;gap:7px}.wa-float svg{width:19px;height:19px}}
   @media print{.wa-float{display:none!important}}
   /* Cursor glow in hero (desktop fine pointers; vars set from JS) */
   .hero-glow{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
@@ -2151,7 +2152,7 @@ header nav.main{flex:none}
       <div>
         <span class="avail"><i aria-hidden="true"></i><span data-i18n="avail">Available immediately</span></span>
         <h1 data-i18n="name">Mohamed Mamdouh Elnady</h1>
-        <p class="role"><span data-i18n="role">Data Analyst</span> <span class="sep">|</span> Excel, SQL &amp; Power BI</p>
+        <p class="role"><span data-i18n="role">Data Analyst</span>&nbsp;<span class="sep">|</span>&nbsp;Excel, SQL &amp; Power BI</p>
         <p class="intro" data-i18n="intro">I turn numbers into clear reports and dashboards that support better decisions, backed by hands-on experience in mathematics, accounting, and sales.</p>
         <p class="place">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
@@ -2696,6 +2697,11 @@ header nav.main{flex:none}
 .secGrid,.facts{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
 .facts{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
 @media(max-width:400px){.pill{letter-spacing:.08em;padding:9px 16px;font-size:12px}.stats{gap:10px}.stat{padding:14px 6px}}
+/* Fix 2026-12-18: decorative scene must stay behind, never over, the slogan */
+.wrap{position:relative;z-index:3}
+.collabTitle{text-shadow:0 2px 18px rgba(3,20,26,.45)}
+:host([data-theme="light"]) .collabTitle{text-shadow:0 1px 12px rgba(255,255,255,.75)}
+@media(max-width:900px){.fields{opacity:.38!important}.fields .floatChip{display:none!important}.fields .fieldLbl{display:none}}
 </style>
           <div class="collabRoot"><div class="bg" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div><div class="grid"></div><div class="stars"></div><div class="particles"><i style="left:4%;animation-duration:17s;animation-delay:-2s;--sway:3vw"></i><i style="left:11%;animation-duration:22s;animation-delay:-9s;--sway:-2vw"></i><i style="left:18%;animation-duration:15s;animation-delay:-5s;--sway:4vw"></i><i style="left:26%;animation-duration:20s;animation-delay:-12s;--sway:-3vw"></i><i style="left:33%;animation-duration:16s;animation-delay:-1s;--sway:2vw"></i><i style="left:41%;animation-duration:23s;animation-delay:-7s;--sway:-4vw"></i><i style="left:48%;animation-duration:18s;animation-delay:-14s;--sway:3vw"></i><i style="left:55%;animation-duration:21s;animation-delay:-4s;--sway:-2vw"></i><i style="left:62%;animation-duration:15s;animation-delay:-10s;--sway:4vw"></i><i style="left:69%;animation-duration:19s;animation-delay:-3s;--sway:-3vw"></i><i style="left:76%;animation-duration:22s;animation-delay:-13s;--sway:2vw"></i><i style="left:82%;animation-duration:16s;animation-delay:-6s;--sway:-4vw"></i><i style="left:88%;animation-duration:20s;animation-delay:-11s;--sway:3vw"></i><i style="left:93%;animation-duration:17s;animation-delay:-8s;--sway:-2vw"></i><i style="left:7%;animation-duration:24s;animation-delay:-15s;--sway:2vw"></i><i style="left:58%;animation-duration:25s;animation-delay:-16s;--sway:-3vw"></i></div><canvas id="particles"></canvas><div class="beam b1"></div><div class="beam b2"></div><svg class="skyline" viewBox="0 0 1440 320" preserveAspectRatio="none"><defs><pattern id="win" width="26" height="30" patternUnits="userSpaceOnUse"><rect x="6" y="8" width="7" height="9" fill="rgba(232,211,161,.55)"/><rect x="17" y="20" width="6" height="8" fill="rgba(120,230,215,.4)"/></pattern></defs><path d="M0 320V210h70V150h55v80h45V110h60v70h50V70h70v130h55V140h65v60h50V95h75v105h55V160h60V85h70v115h50V130h65v70h55V105h70v95h50V150h60v60h55V120h70v90h50V170h65v150z" fill="#061a24"/><path d="M0 320V210h70V150h55v80h45V110h60v70h50V70h70v130h55V140h65v60h50V95h75v105h55V160h60V85h70v115h50V130h65v70h55V105h70v95h50V150h60v60h55V120h70v90h50V170h65v150z" class="winGlow" fill="url(#win)" opacity=".8"/><g stroke="rgba(232,211,161,.75)" stroke-width="5" fill="none"><path d="M1120 320V60M1120 60h190M1120 60l-70 55M1310 60v58"/></g><rect x="1296" y="118" width="28" height="20" fill="rgba(232,211,161,.85)"/><circle class="beacon" cx="1120" cy="52" r="7" fill="#ffd98a"/><g stroke="rgba(120,230,215,.6)" stroke-width="4" fill="none"><path d="M215 320V95M215 95h150M215 95l-55 45M365 95v46"/></g><rect x="353" y="141" width="24" height="17" fill="rgba(120,230,215,.8)"/><circle class="beacon" cx="215" cy="88" r="6" fill="#8ff5e6" style="animation-delay:-1.4s"/></svg><div class="fields"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
 <!-- Mohamed: data analysis dashboard, charts, KPIs (teal, left) -->
@@ -2740,10 +2746,10 @@ header nav.main{flex:none}
 </button>
 
 <section class="stats">
-<div class="stat"><b data-count="60" data-suffix="+">0</b><span data-stat="0"></span><div class="bar"><i></i></div></div>
+<div class="stat"><b data-count="60" data-suffix="+">60+</b><span data-stat="0"></span><div class="bar"><i></i></div></div>
 <div class="stat"><b id="gradeVal" data-count="1" data-grade="1">Grade 1</b><span data-stat="1"></span><div class="bar"><i></i></div></div>
-<div class="stat"><b data-count="9001" data-prefix="ISO " data-suffix=":2015">ISO 0:2015</b><span data-stat="2"></span><div class="bar"><i></i></div></div>
-<div class="stat"><b data-count="4">0</b><span data-stat="3"></span><div class="bar"><i></i></div></div>
+<div class="stat"><b data-count="9001" data-prefix="ISO " data-suffix=":2015">ISO 9001:2015</b><span data-stat="2"></span><div class="bar"><i></i></div></div>
+<div class="stat"><b data-count="4">4</b><span data-stat="3"></span><div class="bar"><i></i></div></div>
 </section>
 
 <section class="secondary"><div class="lbl" id="secLbl"></div><div class="sub2" id="secSub"></div>
@@ -2843,7 +2849,7 @@ const byId=Object.fromEntries(DATA.map(d=>[d.id,d]));
 // integrated into the portfolio. Site can also call window.setCollabLang().
 const UI={
  en:{pill:'MOHAMED <b>×</b> AL-NAJJAR',h1:'Building the future, stone by stone,<br><span>on a foundation of data.</span>',workLine:'<span class="dot"></span>Currently: Accounts & Reporting Specialist at Mahmoud Al-Najjar Contracting · Makkah · Since Oct 2026',
-  hint:'👆 <b>Tap any card</b> to open its full story',pName:'Mohamed Mamdouh',pRole:'Data Analyst',pSub:'Accounts & Reporting Specialist @ Al-Najjar',
+  hint:'👆 <b>Tap any card</b>&nbsp;to open its full story',pName:'Mohamed Mamdouh',pRole:'Data Analyst',pSub:'Accounts & Reporting Specialist @ Al-Najjar',
   featuredTag:'CURRENT ROLE',cName:'Mahmoud Al-Najjar Contracting',cRole:'محمود النجار للمقاولات',tap:'View details →',
   grade:'Grade 1',stats:['Years','Contractor','Quality','Sectors'],
   secLbl:'PREVIOUS EXPERIENCE & TRAINING — SECONDARY',
@@ -2852,7 +2858,7 @@ const UI={
   prev:'← Prev',next:'Next →',close:'Close',toggle:'عربي',title:'Mohamed Mamdouh — Accounts & Reporting Specialist at Al-Najjar',
   aboutH:'ABOUT THE PLACE',didH:'WHAT I DID',placeH:'THEIR EXPERIENCE',open:'Open',details:'details'},
  ar:{pill:'محمد <b>×</b> النجار',h1:'نبني المستقبل حجرًا بحجر،<br><span>على أساسٍ من البيانات</span>',workLine:'<span class="dot"></span>حاليًا: أخصائي حسابات وتقارير في شركة محمود النجار للمقاولات · مكة · منذ أكتوبر 2026',
-  hint:'👆 <b>اضغط على أي كارت</b> لتفتح قصته كاملة',pName:'محمد ممدوح',pRole:'محلل بيانات',pSub:'أخصائي حسابات وتقارير @ النجار',
+  hint:'👆 <b>اضغط على أي كارت</b>&nbsp;لتفتح قصته كاملة',pName:'محمد ممدوح',pRole:'محلل بيانات',pSub:'أخصائي حسابات وتقارير @ النجار',
   featuredTag:'الدور الحالي',cName:'محمود النجار للمقاولات',cRole:'Mahmoud Al-Najjar Contracting',tap:'اضغط للتفاصيل ←',
   grade:'الدرجة الأولى',stats:['عامًا خبرة','مقاول','جودة','قطاعات'],
   secLbl:'خبرات وتدريب سابق — ثانوي',
@@ -3072,7 +3078,7 @@ if('IntersectionObserver' in window){
           <div class="lang-row">
             <span class="lname" data-i18n="english">English</span>
             <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
-            <span class="lvl">B1 — <span data-i18n="intermediate">Intermediate</span></span>
+            <span class="lvl">B1&nbsp;—&nbsp;<span data-i18n="intermediate">Intermediate</span></span>
           </div>
         </div>
       </div>
@@ -3233,7 +3239,7 @@ if('IntersectionObserver' in window){
   <div class="wrap foot">
     <div>
       <div class="fname" data-i18n="name">Mohamed Mamdouh Elnady</div>
-      <div class="frole"><span data-i18n="role">Data Analyst</span> | Excel, SQL &amp; Power BI — <span data-i18n="place">Makkah, Saudi Arabia</span></div>
+      <div class="frole"><span data-i18n="role">Data Analyst</span>&nbsp;|&nbsp;Excel, SQL &amp; Power BI&nbsp;—&nbsp;<span data-i18n="place">Makkah, Saudi Arabia</span></div>
     </div>
     <nav aria-label="Footer">
       <a href="#about" data-i18n="navAbout">About</a>
@@ -3246,7 +3252,7 @@ if('IntersectionObserver' in window){
     </nav>
   </div>
 </footer>
-<a class="wa-float" id="waFloat" href="https://wa.me/966581423358" target="_blank" rel="noopener" aria-label="WhatsApp / واتساب">
+<a class="wa-float hide" id="waFloat" href="https://wa.me/966581423358" target="_blank" rel="noopener" aria-label="WhatsApp / واتساب">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 2.5 1c-.3 1.4-1.4 2-2.8 1.8C10.4 16.2 7.8 13.6 7.2 9.3 7 7.9 7.6 6.8 9 6.5l1 2.5-1.5 1.5z"/></svg>
   <span data-i18n="whatsFloat">WhatsApp</span>
 </a>
@@ -4165,9 +4171,13 @@ document.addEventListener('keydown', function(e){
     if (wa){
       var heroOn = false, contactOn = false;
       var syncWa = function(){ wa.classList.toggle('hide', heroOn || contactOn); };
+      if (heroSec) new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ heroOn = en.isIntersecting; syncWa(); });
+      }, {threshold: 0.08}).observe(heroSec);
       if (contactSec) new IntersectionObserver(function(entries){
         entries.forEach(function(en){ contactOn = en.isIntersecting; syncWa(); });
       }, {threshold: 0.12}).observe(contactSec);
+      syncWa();
     }
   }
 
@@ -4280,12 +4290,10 @@ document.addEventListener('keydown', function(e){
         if (en.isIntersecting){
           inView = true;
           animate();
-        } else if (inView){
-          /* Replay the count-up next time it scrolls into view, like the dashboards. */
+        } else {
+          /* Keep the final total on screen; replaying from 0 made the
+             number look unstable/inconsistent between views. */
           inView = false;
-          animated = false;
-          token++;
-          if (fillEl) fillEl.style.width = '0';
         }
       });
     }, {threshold: 0.25}).observe(card);
@@ -4293,8 +4301,20 @@ document.addEventListener('keydown', function(e){
     inView = true;
   }
 
-  var counted = false;
-  try { counted = window.sessionStorage.getItem('mme-visit-counted') === '1'; } catch (e) {}
+  var counted = false, cached = null;
+  try {
+    var lastHit = parseInt(window.localStorage.getItem('mme-visit-counted-at') || '0', 10);
+    counted = lastHit > 0 && (Date.now() - lastHit) < 12 * 60 * 60 * 1000;
+    var c = parseInt(window.localStorage.getItem('mme-visitors-total') || '', 10);
+    if (!isNaN(c) && c > 0) cached = c;
+  } catch (e) {}
+  if (cached !== null){
+    target = cached;
+    var cm = milestoneFor(cached);
+    render(cached, cm, cm - cached, Math.round((cached / cm) * 100));
+    if (fillEl) fillEl.style.width = Math.min(100, (cached / cm) * 100) + '%';
+    animated = true;
+  }
   var url = 'https://abacus.jasoncameron.dev/' + (counted ? 'get' : 'hit') +
     '/mohamed-mamdouh-elnady/visits';
 
@@ -4306,14 +4326,22 @@ document.addEventListener('keydown', function(e){
       var value = parseInt(data && data.value, 10);
       if (isNaN(value) || value < 0) throw new Error('counter shape');
       if (!counted){
-        try { window.sessionStorage.setItem('mme-visit-counted', '1'); } catch (e) {}
+        try { window.localStorage.setItem('mme-visit-counted-at', String(Date.now())); } catch (e) {}
       }
-      target = value;
-      animate();
+      if (cached !== null && value < cached) value = cached;
+      try { window.localStorage.setItem('mme-visitors-total', String(value)); } catch (e) {}
+      if (target === null || value !== target){
+        target = value;
+        if (animated){
+          var m2 = milestoneFor(target);
+          render(target, m2, m2 - target, Math.round((target / m2) * 100));
+          if (fillEl) fillEl.style.width = Math.min(100, (target / m2) * 100) + '%';
+        } else animate();
+      }
     }).catch(function(){
       if (attempt < 1){
         window.setTimeout(function(){ load(attempt + 1); }, 2500);
-      } else {
+      } else if (cached === null) {
         numEl.textContent = '—';
         card.classList.add('unavailable');
       }
