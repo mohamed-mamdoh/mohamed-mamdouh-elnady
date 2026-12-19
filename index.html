@@ -2163,28 +2163,28 @@ html:not([data-theme="night"]) .hero-skills span:nth-child(2){border-color:rgba(
 }
 @media print{.hero-skills{display:none}}
 
-/* Header avatar: rotating dashed ring + counter-rotating arc + gentle
-   float, echoing the collaboration avatars. Rings sit outside the
-   photo, so the mark must not clip them; the img keeps the circle. */
-.brand .mark{position:relative;overflow:visible;margin-inline:8px;
-  animation:brandFloat 4.8s ease-in-out infinite;will-change:transform}
+/* Header avatar: one clean, subtle teal arc rotating slowly around
+   the circular photo — nothing else moving around it. The arc sits outside the photo, so the mark must
+   not clip it; .mark-clip keeps the photo itself a clean circle. */
+.brand .mark{position:relative;overflow:visible;margin-inline:5px;
+  border-width:1px;box-shadow:0 6px 18px rgba(18,80,76,.14)}
+html[data-theme="night"] .brand .mark{box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.brand:hover .mark,
+html[data-theme="night"] .brand:hover .mark,
+html:not([data-theme="night"]) .brand:hover .mark{
+  border-color:rgba(23,201,184,.65);
+  box-shadow:0 6px 18px rgba(18,80,76,.18)}
 .brand .mark-clip{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:1}
 .brand .mark img{position:relative;z-index:1;border-radius:50%}
-.brand .mark::before{content:"";position:absolute;inset:-5px;border-radius:50%;
-  border:2px dashed rgba(79,227,210,.85);pointer-events:none;z-index:2;
-  animation:brandRing 14s linear infinite;will-change:transform}
-.brand .mark::after{content:"";position:absolute;inset:-9px;border-radius:50%;
-  border:2px solid transparent;border-top-color:rgba(232,211,161,.90);
-  border-bottom-color:rgba(79,227,210,.85);pointer-events:none;z-index:2;
-  animation:brandRing 9s linear infinite reverse;will-change:transform}
-html:not([data-theme="night"]) .brand .mark::before{border-color:rgba(11,133,120,.75)}
-html:not([data-theme="night"]) .brand .mark::after{
-  border-top-color:rgba(154,122,63,.85);border-bottom-color:rgba(11,133,120,.80)}
+.brand .mark::before{content:"";position:absolute;inset:-4px;border-radius:50%;
+  border:1.5px solid transparent;border-top-color:rgba(79,227,210,.80);
+  pointer-events:none;z-index:2;
+  animation:brandRing 10s linear infinite;will-change:transform}
+html:not([data-theme="night"]) .brand .mark::before{
+  border-top-color:rgba(11,133,120,.70)}
 @keyframes brandRing{to{transform:rotate(360deg)}}
-@keyframes brandFloat{0%,100%{transform:translate3d(0,1.5px,0)}50%{transform:translate3d(0,-2px,0)}}
 @media (prefers-reduced-motion: reduce){
-  .brand .mark,.brand .mark::before,.brand .mark::after,
-  .hero-skills span{animation:none!important}
+  .brand .mark::before,.hero-skills span{animation:none!important}
   .chip-c,.hero-skills{translate:-50% 0}
 }
 
@@ -2252,6 +2252,34 @@ html:not([data-theme="night"]) .brand .mark::after{
   .portrait .hero-badge-stack .hero-skills{translate:none!important}
 }
 @media print{.portrait .hero-badge-stack .hero-skills{display:none}}
+</style>
+
+<style id="hero-badge-float-restore">
+/* 2026-12-19: restore the gentle float on the centred badge + skill
+   chips. Improvement, not replacement: centring still comes from the
+   flex stack above (align-items:center); this only adds a vertical
+   transform, which cannot shift anything horizontally. Negative
+   delays mean each piece is already mid-motion on load (the old
+   positive delays left them sitting still first), staggered so the
+   badge and SQL/Excel/DAX chips drift out of phase with each other. */
+@keyframes heroBadgeFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+.portrait .hero-badge-stack .chip-c{
+  animation:heroBadgeFloat 4.8s ease-in-out -1.2s infinite;
+  will-change:transform}
+.portrait .hero-badge-stack .hero-skills span{
+  animation:heroBadgeFloat 4.4s ease-in-out -0.6s infinite;
+  will-change:transform}
+.portrait .hero-badge-stack .hero-skills span:nth-child(2){
+  animation-duration:4.9s;animation-delay:-1.7s}
+.portrait .hero-badge-stack .hero-skills span:nth-child(3){
+  animation-duration:5.4s;animation-delay:-2.8s}
+@media (prefers-reduced-motion: reduce){
+  .portrait .hero-badge-stack .chip-c,
+  .portrait .hero-badge-stack .hero-skills span{animation:none!important}
+}
 </style>
 </head>
 <body>
