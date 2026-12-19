@@ -1863,8 +1863,13 @@
     .visitors-tile-num{font-size:30px}
     .visitors-tile-label{font-size:13px}
   }
+  .visitors-fill::after{content:"";position:absolute;top:0;bottom:0;left:0;width:42%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+    transform:translateX(-110%);animation:visitorsSheen 2.8s ease-in-out infinite}
+  @keyframes visitorsSheen{0%,55%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
   @media (prefers-reduced-motion: reduce){
     .visitors-fill{transition:none}
+    .visitors-fill::after{animation:none;display:none}
   }
   @media print{.visitors-section{display:none}}
 
@@ -2095,6 +2100,31 @@ header nav.main{flex:none}
 /* Tablet/small-laptop menu: nav hides <=1180 but an older rule hid
    .mobile-nav >=881, so the hamburger did nothing at 881-1180. */
 @media(min-width:881px) and (max-width:1180px){.mobile-nav.shown{display:block!important}}
+</style>
+<style id="nav-active-contrast">
+/* Scrollspy active pill must stay readable in both themes (2026-12-19).
+   Bug: in Dark, html[data-theme="night"] nav.main a.active out-specified
+   the Contact link's bright gradient, replacing it with a translucent
+   dark teal, while Contact's dark text colour (!important, from the
+   contrast audit) stayed — dark text on a dark pill. These late rules
+   give every active link, Contact included, a matched bg/text pair. */
+nav.main a{border-radius:999px}
+nav.main a.active{color:#054f47;background:#cdeee7;
+  box-shadow:inset 0 0 0 1.5px rgba(7,104,94,.55),0 4px 14px rgba(11,133,120,.18)}
+html[data-theme="night"] nav.main a.active{color:#ffffff;
+  background:rgba(79,227,210,.30);
+  box-shadow:inset 0 0 0 1.5px rgba(143,240,226,.75),0 4px 16px rgba(23,201,184,.28)}
+nav.main a[href="#contact"].active{color:#ffffff!important;
+  background:linear-gradient(145deg,#087f72,#054f47);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.65),0 8px 22px rgba(7,104,94,.40)}
+html[data-theme="night"] nav.main a[href="#contact"].active{color:#04231f!important;
+  background:linear-gradient(145deg,#8ff0e2,var(--teal-bright) 55%,var(--teal));
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.80),0 8px 24px rgba(79,227,210,.45)}
+.mobile-nav a.active{color:#054f47;background:#cdeee7;border-radius:12px;
+  padding-inline-start:12px}
+html[data-theme="night"] .mobile-nav a.active{color:#ffffff;
+  background:rgba(79,227,210,.26)}
+html[data-theme="night"] .mobile-nav a[href="#contact"].active{color:#ffffff}
 </style>
 </head>
 <body>
@@ -4066,7 +4096,7 @@ if ('IntersectionObserver' in window){
 }
 
 /* Scrollspy: highlight the section in view; nav clicks apply instantly. */
-var spyIds = ['about','skills','experience','certifications','projects','dashboard','contact'];
+var spyIds = ['about','skills','experience','collaboration','certifications','projects','dashboard','contact'];
 function setActiveNav(id){
   document.querySelectorAll('nav.main a, .mobile-nav a, .foot nav a').forEach(function(a){
     var on = a.getAttribute('href') === '#' + id;
@@ -4238,7 +4268,7 @@ document.addEventListener('keydown', function(e){
   var pctEl = document.getElementById('visitorsPct');
   var fillEl = document.getElementById('visitorsFill');
   var scaleEndEl = document.getElementById('visitorsScaleEnd');
-  var target = null, inView = false, animated = false, token = 0;
+  var target = null, inView = false, animating = false, token = 0;
   var MILESTONES = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
 
   function fmt(n){ return n.toLocaleString('en-US'); }
@@ -4255,19 +4285,39 @@ document.addEventListener('keydown', function(e){
     if (pctEl) pctEl.textContent = pct + '%';
     if (scaleEndEl) scaleEndEl.textContent = fmt(milestone);
   }
+  function renderFinal(){
+    if (target === null) return;
+    var milestone = milestoneFor(target);
+    render(target, milestone, milestone - target,
+           Math.round((target / milestone) * 100));
+    if (fillEl) fillEl.style.width = Math.min(100, (target / milestone) * 100) + '%';
+  }
   function animate(){
-    if (animated || target === null || !inView) return;
-    animated = true;
+    /* Replay on every entry into view (not once per page load): a cached
+       total used to render instantly and mark the animation done, so
+       returning visitors only ever saw a static dashboard. The final
+       figure is always the verified total — replay only re-counts to it. */
+    if (animating || target === null || !inView) return;
     var milestone = milestoneFor(target);
     var remaining = milestone - target;
     var pctExact = Math.min(100, (target / milestone) * 100);
     var pct = Math.round(pctExact);
     var myToken = ++token;
-    if (fillEl) fillEl.style.width = pctExact + '%';
     if (prefersReducedMotion() || !window.requestAnimationFrame){
-      render(target, milestone, remaining, pct);
+      renderFinal();
       return;
     }
+    animating = true;
+    /* Reset the bar to 0 without its transition, force a reflow, then
+       grow it in sync with the counter. Setting the same final width
+       again (the old replay path) produced no visible movement. */
+    if (fillEl){
+      fillEl.style.transition = 'none';
+      fillEl.style.width = '0%';
+      void fillEl.offsetWidth;
+      fillEl.style.transition = '';
+    }
+    render(0, milestone, milestone, 0);
     var start = null, dur = 1500;
     function step(ts){
       if (myToken !== token) return;
@@ -4278,10 +4328,13 @@ document.addEventListener('keydown', function(e){
       render(current, milestone, milestone - current,
              Math.round((current / milestone) * 100));
       if (p < 1) requestAnimationFrame(step);
-      else render(target, milestone, remaining, pct);
+      else { animating = false; render(target, milestone, remaining, pct); }
     }
-    render(0, milestone, milestone, 0);
-    requestAnimationFrame(step);
+    requestAnimationFrame(function(){
+      if (myToken !== token) return;
+      if (fillEl) fillEl.style.width = pctExact + '%';
+      requestAnimationFrame(step);
+    });
   }
 
   if ('IntersectionObserver' in window){
@@ -4291,12 +4344,16 @@ document.addEventListener('keydown', function(e){
           inView = true;
           animate();
         } else {
-          /* Keep the final total on screen; replaying from 0 made the
-             number look unstable/inconsistent between views. */
+          /* Pause off-screen and settle on the verified final total, so
+             a partly-visible card never sits on a mid-count number.
+             Re-entering replays the count-up to that same total. */
           inView = false;
+          token++;
+          animating = false;
+          renderFinal();
         }
       });
-    }, {threshold: 0.25}).observe(card);
+    }, {threshold: 0.15}).observe(card);
   } else {
     inView = true;
   }
@@ -4309,11 +4366,12 @@ document.addEventListener('keydown', function(e){
     if (!isNaN(c) && c > 0) cached = c;
   } catch (e) {}
   if (cached !== null){
+    /* Show the last verified total immediately (no placeholder), but do
+       NOT mark the animation as done: it still counts up when the card
+       scrolls into view. */
     target = cached;
-    var cm = milestoneFor(cached);
-    render(cached, cm, cm - cached, Math.round((cached / cm) * 100));
-    if (fillEl) fillEl.style.width = Math.min(100, (cached / cm) * 100) + '%';
-    animated = true;
+    renderFinal();
+    if (inView) animate();
   }
   var url = 'https://abacus.jasoncameron.dev/' + (counted ? 'get' : 'hit') +
     '/mohamed-mamdouh-elnady/visits';
@@ -4332,11 +4390,16 @@ document.addEventListener('keydown', function(e){
       try { window.localStorage.setItem('mme-visitors-total', String(value)); } catch (e) {}
       if (target === null || value !== target){
         target = value;
-        if (animated){
-          var m2 = milestoneFor(target);
-          render(target, m2, m2 - target, Math.round((target / m2) * 100));
-          if (fillEl) fillEl.style.width = Math.min(100, (target / m2) * 100) + '%';
-        } else animate();
+        if (inView){
+          /* New verified total while on screen: count up to it. */
+          token++;
+          animating = false;
+          animate();
+        } else {
+          /* Off-screen: settle on the final total now; the count-up
+             replays when the card next scrolls into view. */
+          renderFinal();
+        }
       }
     }).catch(function(){
       if (attempt < 1){
