@@ -2191,6 +2191,32 @@ html:not([data-theme="night"]) .brand .mark::after{
 /* Collaboration anchor: keep the heading clear of the sticky header. */
 #collaboration{scroll-margin-top:104px}
 </style>
+<style id="hero-badge-centering-fix">
+/* 2026-12-19: exact hero badge centring on mobile (all language/theme
+   combos). The Data Analyst badge is centred under the photo with
+   physical left/translate so RTL logical insets or the float/parallax
+   rules can never push it to an edge; the Available immediately chip
+   (in the text column, which follows the photo on mobile) is centred
+   in its column instead of hugging the start edge. */
+.portrait .chip-c{left:50%!important;right:auto!important;
+  inset-inline-start:auto!important;inset-inline-end:auto!important;
+  margin-inline:0;
+  translate:calc(-50% + var(--px,0)*10px) calc(var(--py,0)*8px)}
+.hero-skills{left:50%;right:auto;
+  inset-inline-start:auto;inset-inline-end:auto;margin-inline:0}
+@media (max-width:880px){
+  .portrait{margin-inline:auto}
+  .portrait .chip-c{translate:-50% 0;max-width:min(94%,320px);
+    justify-content:center;text-align:center}
+  .hero-skills{translate:-50% 0;max-width:calc(100vw - 24px);
+    flex-wrap:wrap;justify-content:center}
+  .avail{display:flex;width:fit-content;max-width:calc(100% - 8px);
+    margin-inline:auto;justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion: reduce){
+  .portrait .chip-c,.hero-skills{translate:-50% 0!important}
+}
+</style>
 </head>
 <body>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -4171,9 +4197,15 @@ if ('IntersectionObserver' in window){
   playJourney();
 }
 
-/* Scrollspy: highlight the section in view; nav clicks apply instantly. */
+/* Scrollspy: highlight the section whose heading has reached just
+   under the sticky header; nav clicks apply instantly. (2026-12-19:
+   the old IntersectionObserver band at 38%-45% of the viewport made
+   the highlight lag ~one screen behind the heading, so this uses a
+   deterministic activation line near the header instead.) */
 var spyIds = ['about','skills','experience','collaboration','certifications','projects','dashboard','contact'];
+var spyCurrent = null;
 function setActiveNav(id){
+  spyCurrent = id;
   document.querySelectorAll('nav.main a, .mobile-nav a, .foot nav a').forEach(function(a){
     var on = a.getAttribute('href') === '#' + id;
     a.classList.toggle('active', on);
@@ -4186,17 +4218,39 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
     if (spyIds.indexOf(id) !== -1) setActiveNav(id);
   });
 });
-if ('IntersectionObserver' in window){
-  var spyIO = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if (en.isIntersecting) setActiveNav(en.target.id);
-    });
-  }, {rootMargin: '-38% 0px -55% 0px', threshold: 0});
-  spyIds.forEach(function(id){
-    var el = document.getElementById(id);
-    if (el) spyIO.observe(el);
-  });
+var spySections = spyIds.map(function(id){
+  return document.getElementById(id);
+}).filter(Boolean);
+var spyTicking = false;
+function updateSpy(){
+  spyTicking = false;
+  /* Activation line just below the sticky header (sections land at
+     scroll-margin-top 96-104px), capped so tall screens still switch
+     promptly at the heading rather than a screen deeper. */
+  var line = Math.min(160, Math.max(112, window.innerHeight * 0.22));
+  var current = '';
+  for (var i = 0; i < spySections.length; i++){
+    if (spySections[i].getBoundingClientRect().top <= line){
+      current = spySections[i].id;
+    } else break;
+  }
+  var doc = document.documentElement;
+  if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2){
+    current = 'contact';
+  }
+  if (current !== spyCurrent) setActiveNav(current);
 }
+function queueSpy(){
+  if (!spyTicking){
+    spyTicking = true;
+    window.requestAnimationFrame(updateSpy);
+  }
+}
+window.addEventListener('scroll', queueSpy, {passive: true});
+window.addEventListener('resize', queueSpy);
+window.addEventListener('load', queueSpy);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueSpy);
+updateSpy();
 
 document.addEventListener('keydown', function(e){
   if (e.key !== 'Escape') return;
