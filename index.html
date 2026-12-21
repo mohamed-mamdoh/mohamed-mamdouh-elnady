@@ -1800,7 +1800,11 @@
   .mobile-nav a:hover{padding-inline-start:12px}
   @media (min-width:881px){.mobile-nav{display:none!important}}
   .menu-btn svg{transition:transform .45s cubic-bezier(.22,.8,.3,1)}
-  .menu-btn[aria-expanded="true"] svg{transform:rotate(90deg)}
+  .menu-btn[aria-expanded="true"] svg{transform:none}
+.menu-btn svg path{transform-origin:center;transition:transform .25s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] .menu-line-1{transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .menu-line-2{opacity:0}
+.menu-btn[aria-expanded="true"] .menu-line-3{transform:translateY(-5px) rotate(-45deg)}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     ::view-transition-old(root),::view-transition-new(root){animation:none!important}
@@ -2281,6 +2285,25 @@ html:not([data-theme="night"]) .brand .mark::before{
   .portrait .hero-badge-stack .hero-skills span{animation:none!important}
 }
 </style>
+<style id="site-test-fixes-2026-12-21">
+/* Prepared 2026-12-21 from the mobile test Mohamed requested.
+   Improvement only: no section, animation, default, or content removed. */
+#top{scroll-margin-top:96px}
+.lang-row{flex-wrap:wrap}
+.lang-row .meter{flex:none}
+.lang-row .lvl{min-width:0;text-align:end}
+.menu-btn svg{transition:transform .25s ease}
+.menu-btn[aria-expanded="true"] svg{transform:none}
+.menu-btn svg path{transform-origin:center;transition:transform .25s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] .menu-line-1{transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .menu-line-2{opacity:0}
+.menu-btn[aria-expanded="true"] .menu-line-3{transform:translateY(-5px) rotate(-45deg)}
+@media (max-width:560px){
+  .lang-row{gap:10px}
+  .lang-row .meter i{width:16px}
+  .lang-row .lvl{font-size:14px}
+}
+</style>
 </head>
 <body>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -2311,7 +2334,7 @@ html:not([data-theme="night"]) .brand .mark::before{
       <span class="theme-label" id="themeLabel">Light</span>
     </button>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="menu-line-1" d="M4 7h16"/><path class="menu-line-2" d="M4 12h16"/><path class="menu-line-3" d="M4 17h16"/></svg>
     </button>
   </div>
   <div class="wrap mobile-nav" id="mobileNav">
