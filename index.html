@@ -75,7 +75,8 @@
         "https://www.linkedin.com/in/mohamedmamdouhelnady",
         "https://github.com/mohamed-mamdoh",
         "https://www.tiktok.com/@mohamedmamdouh3051",
-        "https://www.facebook.com/mamdouh.mohamed.elnady/"
+        "https://www.facebook.com/mamdouh.mohamed.elnady/",
+        "https://learn.microsoft.com/en-us/users/mohamedmamdouh-3905/achievements"
       ],
       "homeLocation": {
         "@type": "Place",
@@ -1508,6 +1509,8 @@
   [dir="rtl"] a.cert:hover .cert-open svg{transform:scaleX(-1) translate(3px,-3px)}
   a.cert:hover{border-color:rgba(18,181,165,.65)}
   a.cert.featured:hover{border-color:rgba(200,168,106,.9)}
+  /* Microsoft Learn achievements: full-width card below certs grid (grid balance unchanged) */
+  a.cert.ms-achievements{margin-top:20px;min-height:0}
 
   /* Tilt / lift / glow micro-interactions (transform set from JS on fine pointers) */
   .skill,.cert,.contact-card,.fact,.job-card,.kpi{transform-style:preserve-3d}
@@ -3376,9 +3379,16 @@ if('IntersectionObserver' in window){
       <div class="sec-head">
         <span class="kicker" data-i18n="certsKicker">Certifications</span>
         <h2 data-i18n="certsTitle">Verified certificates</h2>
-        <p data-i18n="certsSub">Each verified card opens the original certificate on Google Drive to view and verify; training still in progress is marked clearly.</p>
+        <p data-i18n="certsSub">Each verified card opens the original certificate on Google Drive to view and verify, Microsoft Learn achievements open on my Microsoft profile, and training still in progress is marked clearly.</p>
       </div>
       <div class="certs-grid" id="certsGrid"></div>
+      <a class="cert ms-achievements" data-tilt href="https://learn.microsoft.com/en-us/users/mohamedmamdouh-3905/achievements" target="_blank" rel="noopener" aria-label="Microsoft Learn Power BI achievements — 23 badges and 7 trophies">
+        <span class="cert-top"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></span><span class="cert-flag" data-i18n="msFlag">Microsoft Learn</span></span>
+        <h3 data-i18n="msTitle">Power BI Achievements on Microsoft Learn</h3>
+        <p class="cert-issuer">Microsoft Learn</p>
+        <span class="cert-detail" data-i18n="msDetail">23 badges · 7 trophies · Power BI</span>
+        <span class="cert-open"><span data-i18n="msOpen">View achievements on Microsoft Learn</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V7a1.5 1.5 0 0 1 1.5-1.5H11"/></svg></span>
+      </a>
     </div>
   </section>
 
@@ -3606,7 +3616,7 @@ var T = {
     degree:'بكالوريوس العلوم والتربية — رياضيات', university:'جامعة بنها، كلية التربية', degreeYears:'2020 – 2024',
     langsTitle:'اللغات', arabic:'العربية', english:'الإنجليزية', native:'اللغة الأم', intermediate:'متوسط',
     certsKicker:'الشهادات', certsTitle:'شهادات واعتمادات موثقة',
-    certsSub:'كل بطاقة موثقة تفتح الشهادة الأصلية على Google Drive للاطلاع والتحقق، والتدريب الجاري حاليًا مميز بوضوح.',
+    certsSub:'كل بطاقة موثقة تفتح الشهادة الأصلية على Google Drive للاطلاع والتحقق، وإنجازات Microsoft Learn تفتح على ملفي لدى Microsoft، والتدريب الجاري حاليًا مميز بوضوح.',
     projKicker:'المشاريع', projTitle:'محاور أعمل عليها الآن',
     projPanelTitle:'مشاريع تطبيقية قيد التطوير',
     projPanelText:'أعمل حاليًا على بناء مشاريع تطبيقية في تحليل البيانات بنفسي، وسأنشرها تباعًا على GitHub. تابع حسابي هناك لتصلك المشاريع فور صدورها، وهذه محاور العمل الحالية:',
@@ -3614,7 +3624,8 @@ var T = {
     contactKicker:'تواصل معي', contactTitle:'لنبنِ شيئًا من الأرقام',
     contactSub:'من مكة المكرمة — اختر وسيلة التواصل الأنسب لك.',
     visitorsKicker:'الزوار', visitorsTitle:'داشبورد الزوار', visitorsSub:'كم شخصًا زار هذا الموقع في المجمل.', visitorsLabel:'إجمالي الزوار', visitorsNote:'تُحتسب كل زيارة مرة واحدة في الجلسة', visitorsMilestone:'الهدف القادم', visitorsRemaining:'زائر متبقٍ للهدف', visitorsProgress:'التقدم نحو الهدف القادم',
-    viewCert:'فتح على Google Drive', featuredCert:'الشهادة الأبرز'
+    viewCert:'فتح على Google Drive', featuredCert:'الشهادة الأبرز',
+    msFlag:'Microsoft Learn', msTitle:'إنجازات Power BI على Microsoft Learn', msDetail:'23 شارة · 7 جوائز مسار تعليمي · Power BI', msOpen:'عرض الإنجازات على Microsoft Learn'
   },
   en:{
     docTitle:'Mohamed Mamdouh Elnady | Data Analyst in Makkah – Excel, SQL & Power BI',
@@ -3644,7 +3655,7 @@ var T = {
     degree:'BSc in Science and Education — Mathematics', university:'Benha University, Faculty of Education', degreeYears:'2020 – 2024',
     langsTitle:'Languages', arabic:'Arabic', english:'English', native:'Native', intermediate:'Intermediate',
     certsKicker:'Certifications', certsTitle:'Verified certificates',
-    certsSub:'Each verified card opens the original certificate on Google Drive to view and verify; training still in progress is marked clearly.',
+    certsSub:'Each verified card opens the original certificate on Google Drive to view and verify, Microsoft Learn achievements open on my Microsoft profile, and training still in progress is marked clearly.',
     projKicker:'Projects', projTitle:'What I am building now',
     projPanelTitle:'Hands-on projects in development',
     projPanelText:'I am currently building practical data analysis projects myself and will publish them on GitHub as they are ready. Follow my account there to see them as they land — these are my current focus areas:',
@@ -3652,7 +3663,8 @@ var T = {
     contactKicker:'Contact', contactTitle:'Let’s build something from the numbers',
     contactSub:'Based in Makkah — pick whichever channel suits you best.',
     visitorsKicker:'Visitors', visitorsTitle:'Visitors Dashboard', visitorsSub:'How many people have visited this portfolio in total.', visitorsLabel:'Total Visitors', visitorsNote:'Each visit is counted once per session', visitorsMilestone:'Next milestone', visitorsRemaining:'Visitors to the milestone', visitorsProgress:'Progress to the next milestone',
-    viewCert:'Open on Google Drive', featuredCert:'Featured certificate'
+    viewCert:'Open on Google Drive', featuredCert:'Featured certificate',
+    msFlag:'Microsoft Learn', msTitle:'Power BI Achievements on Microsoft Learn', msDetail:'23 badges · 7 trophies · Power BI', msOpen:'View achievements on Microsoft Learn'
   }
 };
 
@@ -3784,8 +3796,8 @@ var DASH = {
     ar:['ساعة في معسكر تحليل البيانات وذكاء الأعمال','معسكر Tharaa Training المكثف (60 ساعة، نوفمبر 2026) — مكتمل: دورة حياة البيانات وجودتها، Excel التحليلي (Pivot ودوال متقدمة ولوحات)، SQL متقدم (Joins وCTEs وWindow Functions)، Power BI (Power Query وStar Schema وDAX وService)، Microsoft Fabric (Lakehouse وWarehouse وحوكمة PDPL)، مشاريع مبيعات ومالية وHR وصحية، والتحضير لشهادة PL-300.'],
     en:['hours — Data Analysis & BI Bootcamp','The intensive Tharaa Training bootcamp (60 hours, Nov 2026) — completed: data lifecycle & quality, analytical Excel (Pivot Tables, advanced functions, dashboards), advanced SQL (Joins, CTEs, Window Functions), Power BI (Power Query, Star Schema, DAX, Service), Microsoft Fabric (Lakehouse, Warehouse, PDPL governance), sales/finance/HR/health projects, and PL-300 exam prep.']},
   certs:{icon:'folder', value:6, display:'6',
-    ar:['شهادات وخطاب توصية','ست وثائق موثقة: معسكر Tharaa وخطاب توصيته، وبرنامج CDELT، وشهادات Udemy وRoute Academy — وكلها مرتبطة بنسخها الأصلية على Google Drive في قسم الشهادات.'],
-    en:['certificates & recommendation letter','Six verified documents: the Tharaa bootcamp and its recommendation letter, the CDELT program, and Udemy and Route Academy certificates — each linked to its original on Google Drive in the Certifications section.']},
+    ar:['شهادات وخطاب توصية','ست وثائق موثقة: معسكر Tharaa وخطاب توصيته، وبرنامج CDELT، وشهادات Udemy وRoute Academy — وكلها مرتبطة بنسخها الأصلية على Google Drive في قسم الشهادات، بالإضافة إلى ملف Microsoft Learn الذي يضم 23 شارة و7 جوائز مسار تعليمي في Power BI.'],
+    en:['certificates & recommendation letter','Six verified documents: the Tharaa bootcamp and its recommendation letter, the CDELT program, and Udemy and Route Academy certificates — each linked to its original on Google Drive in the Certifications section, plus a Microsoft Learn profile with 23 Power BI badges and 7 learning-path trophies.']},
   roles:{icon:'briefcase', value:4, display:'4',
     ar:['أدوار مهنية','من تطوير تطبيقات الموبايل إلى المبيعات والحسابات، وحاليًا أخصائي حسابات وتقارير في مكة المكرمة منذ أكتوبر 2026.'],
     en:['professional roles','From mobile app development to sales and accounts, and currently Accounts & Reporting Specialist in Makkah since October 2026.']},
@@ -3817,8 +3829,8 @@ var DASH = {
     ar:['Excel — قوي','تنظيف البيانات وتجهيزها بـ Power Query، وجداول محورية ومعادلات متقدمة لبناء تقارير تفاعلية.'],
     en:['Excel — Strong','Cleaning and preparing data with Power Query, PivotTables, and advanced formulas for interactive reports.']},
   skillPbi:{icon:'dash',
-    ar:['Power BI — قوي','بناء لوحات متابعة تفاعلية تربط مؤشرات الأداء بصورة واحدة واضحة لصانع القرار.'],
-    en:['Power BI — Strong','Building interactive dashboards that bring KPIs together in one clear view for decision-makers.']},
+    ar:['Power BI — قوي','بناء لوحات متابعة تفاعلية تربط مؤشرات الأداء بصورة واحدة واضحة لصانع القرار — مدعومة بـ 23 شارة و7 جوائز مسار تعليمي على Microsoft Learn.'],
+    en:['Power BI — Strong','Building interactive dashboards that bring KPIs together in one clear view for decision-makers — backed by 23 badges and 7 learning-path trophies on Microsoft Learn.']},
   skillViz:{icon:'search',
     ar:['تصور البيانات — قوي','عرض النتائج برسوم واضحة تصل الفكرة بسرعة وتدعم اتخاذ القرار.'],
     en:['Data Visualization — Strong','Presenting results with clear visuals that land fast and support decisions.']},
