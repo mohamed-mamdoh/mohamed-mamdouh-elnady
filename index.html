@@ -2366,6 +2366,16 @@ body.is-scrolling .to-top.show{scale:.82;opacity:.55}
   [dir="rtl"] .hero h1{font-size:clamp(31px,9vw,42px);line-height:1.3;padding-inline:8px}
 }
 </style>
+<style id="site-test-fixes-2026-12-26">
+/* 2026-12-26 test fixes: floaters never cover dialog/menu/content end. */
+body.lock .wa-float,body.lock .to-top,
+body:has(.mobile-nav.open) .wa-float,body:has(.mobile-nav.open) .to-top{
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media (max-width:760px){
+  body.is-scrolling .wa-float:not(.hide),body.is-scrolling .to-top.show{scale:.78;opacity:.35}
+  footer{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+</style>
 </head>
 <body>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -3020,8 +3030,8 @@ body.is-scrolling .to-top.show{scale:.82;opacity:.55}
 
 <section class="stats">
 <div class="stat"><b data-count="60" data-suffix="+">60+</b><span data-stat="0"></span><div class="bar"><i></i></div></div>
-<div class="stat"><b id="gradeVal" data-count="1" data-grade="1">Grade 1</b><span data-stat="1"></span><div class="bar"><i></i></div></div>
-<div class="stat"><b data-count="9001" data-prefix="ISO " data-suffix=":2015">ISO 9001:2015</b><span data-stat="2"></span><div class="bar"><i></i></div></div>
+<div class="stat"><b id="gradeVal" data-count="1" data-grade="1" data-static="1">Grade 1</b><span data-stat="1"></span><div class="bar"><i></i></div></div>
+<div class="stat"><b data-count="9001" data-prefix="ISO " data-suffix=":2015" data-static="1">ISO 9001:2015</b><span data-stat="2"></span><div class="bar"><i></i></div></div>
 <div class="stat"><b data-count="4">4</b><span data-stat="3"></span><div class="bar"><i></i></div></div>
 </section>
 
@@ -3163,7 +3173,7 @@ function applyLang(l,save){
   const set=(id,v)=>{const el=root.getElementById(id);if(el)el.innerHTML=v};
   set('pill',u.pill);set('h1',u.h1);set('workLine',u.workLine);set('hint',u.hint);set('pName',u.pName);set('pRole',u.pRole);set('pSub',u.pSub);
   set('featuredTag',u.featuredTag);set('cName',u.cName);set('cRole',u.cRole);set('featuredTap',u.tap);
-  const gv=root.getElementById('gradeVal');if(gv){gv.dataset.template=u.grade;if(!statsInView)gv.textContent=u.grade.replace(/1|الأولى/,lang==='ar'?'الأولى':'1')}set('secLbl',u.secLbl);set('secSub',u.secSub);set('note',u.note);
+  const gv=root.getElementById('gradeVal');if(gv){gv.dataset.template=u.grade;gv.textContent=u.grade}set('secLbl',u.secLbl);set('secSub',u.secSub);set('note',u.note);
   set('prevBtn',u.prev);set('nextBtn',u.next);set('langToggle',u.toggle);
   root.querySelectorAll('[data-stat]').forEach(el=>el.textContent=u.stats[+el.dataset.stat]);
   root.getElementById('closeBtn').setAttribute('aria-label',u.close);
@@ -3214,20 +3224,23 @@ addEventListener('keydown',e=>{if(overlay.hidden)return;if(e.key==='Escape')clos
 let tx=null;panel.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 panel.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>70)step(dx<0?1:-1);tx=null},{passive:true});
 applyLang(lang,false);
-// Stat counters: scroll-triggered (stats are below the fold on mobile, so
-// load-time counters finished before Mohamed ever saw them). Replays every
-// time the squares re-enter the viewport; bars fill via .stats.inview CSS.
-let statsRaf=0;
+// Stat counters: scroll-triggered, animate ONCE, then settle on final
+// values (2026-12-26 fix: no reset to 0 / replay on re-entry; ISO 9001
+// and Grade are static text, never counted through false values).
+let statsRaf=0,statsPlayed=false;
 const statsEl=root.querySelector('.stats');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function renderStat(el,v){
+  if(el.dataset.static)v=+el.dataset.count;
   if(el.dataset.grade){const t=el.dataset.template||(lang==='ar'?'الدرجة الأولى':'Grade 1');
-    el.textContent=lang==='ar'?(v>=1?t:'الدرجة …'):t.replace(/\d+/,String(v));return}
+    el.textContent=lang==='ar'?t:t.replace(/\d+/,String(v));return}
   el.textContent=(el.dataset.prefix||'')+v+(el.dataset.suffix||'');
 }
-function resetStats(){cancelAnimationFrame(statsRaf);
-  root.querySelectorAll('[data-count]').forEach(el=>renderStat(el,0));}
+function settleStats(){cancelAnimationFrame(statsRaf);
+  root.querySelectorAll('[data-count]').forEach(el=>renderStat(el,+el.dataset.count));}
 function runStats(){
+  if(statsPlayed){settleStats();return}
+  statsPlayed=true;
   cancelAnimationFrame(statsRaf);
   const els=[...root.querySelectorAll('[data-count]')];
   if(reducedMotion){els.forEach(el=>renderStat(el,+el.dataset.count));return}
@@ -3235,18 +3248,18 @@ function runStats(){
   function frame(ts){if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/DUR),e=1-Math.pow(1-p,3);
     els.forEach((el,i)=>{const local=Math.min(1,Math.max(0,(p-i*.09)/.73));
       const le=1-Math.pow(1-local,3);renderStat(el,Math.round(+el.dataset.count*le))});
-    if(p<1&&statsInView)statsRaf=requestAnimationFrame(frame);
+    if(p<1)statsRaf=requestAnimationFrame(frame);
     else els.forEach(el=>renderStat(el,+el.dataset.count));}
   statsRaf=requestAnimationFrame(frame);
 }
-resetStats();
+settleStats();
 if(statsEl)statsEl.classList.add('armed');
 if(statsEl&&'IntersectionObserver' in window){
   new IntersectionObserver(es=>{es.forEach(en=>{
     if(en.isIntersecting&&en.intersectionRatio>=.3){
       if(!statsInView){statsInView=true;statsEl.classList.add('inview');runStats()}
     }else if(!en.isIntersecting&&statsInView){
-      statsInView=false;statsEl.classList.remove('inview');resetStats();
+      statsInView=false; /* keep .inview + final values: no reset/replay */
     }})},{threshold:[0,.3,.6]}).observe(statsEl);
 }else if(statsEl){statsInView=true;statsEl.classList.add('inview');runStats()}
 // tilt: full 7deg like the first version, smooth lerp follow
@@ -3845,6 +3858,7 @@ var DASH_SKILL_BARS = [
 var dashSelected = 'bootcamp';
 var dashInView = false;
 var dashCountToken = 0;
+var dashPlayed = false;
 
 function dashLabel(key){ return DASH[key][lang][0]; }
 function dashDisplay(key){
@@ -3951,6 +3965,7 @@ var JOURNEY_TL = [
 var journeySelected = 'skillExcel';
 var journeyInView = false;
 var journeyCountToken = 0;
+var journeyPlayed = false;
 
 function renderJourney(){
   var C = 213.6;
@@ -3989,6 +4004,8 @@ function renderJourneyDetail(){
 }
 function playJourney(){
   var panel = document.getElementById('journeyPanel');
+  if (journeyPlayed){ panel.classList.add('in'); return; }
+  journeyPlayed = true;
   panel.classList.remove('in');
   void panel.offsetWidth;
   panel.classList.add('in');
@@ -4074,6 +4091,8 @@ function animateCounters(){
 /* Restart every dashboard animation from the top (entry + language switch). */
 function playDashboard(){
   var panel = document.getElementById('dashPanel');
+  if (dashPlayed){ panel.classList.add('in'); return; } /* final values already rendered */
+  dashPlayed = true;
   panel.classList.remove('in');
   void panel.offsetWidth;
   panel.classList.add('in');
@@ -4305,9 +4324,7 @@ if ('IntersectionObserver' in window){
         dashInView = true;
         playDashboard();
       } else if (!en.isIntersecting && dashInView){
-        dashInView = false;
-        dashCountToken++;
-        document.getElementById('dashPanel').classList.remove('in');
+        dashInView = false; /* keep .in + final values: no reset/replay */
       }
     });
   }, {threshold: [0, 0.12]});
@@ -4336,9 +4353,7 @@ if ('IntersectionObserver' in window){
         journeyInView = true;
         playJourney();
       } else if (!en.isIntersecting && journeyInView){
-        journeyInView = false;
-        journeyCountToken++;
-        document.getElementById('journeyPanel').classList.remove('in');
+        journeyInView = false; /* keep .in + final values: no reset/replay */
       }
     });
   }, {threshold: [0, 0.1]});
@@ -4552,7 +4567,7 @@ document.addEventListener('keydown', function(e){
   var pctEl = document.getElementById('visitorsPct');
   var fillEl = document.getElementById('visitorsFill');
   var scaleEndEl = document.getElementById('visitorsScaleEnd');
-  var target = null, inView = false, animating = false, token = 0;
+  var target = null, inView = false, animating = false, token = 0, played = false;
   var MILESTONES = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
 
   function fmt(n){ return n.toLocaleString('en-US'); }
@@ -4577,11 +4592,11 @@ document.addEventListener('keydown', function(e){
     if (fillEl) fillEl.style.width = Math.min(100, (target / milestone) * 100) + '%';
   }
   function animate(){
-    /* Replay on every entry into view (not once per page load): a cached
-       total used to render instantly and mark the animation done, so
-       returning visitors only ever saw a static dashboard. The final
-       figure is always the verified total — replay only re-counts to it. */
+    /* Count up ONCE per page load (2026-12-26 fix: no reset to 0 or
+       replay on re-entry); afterwards always the verified final total. */
+    if (played){ renderFinal(); return; }
     if (animating || target === null || !inView) return;
+    played = true;
     var milestone = milestoneFor(target);
     var remaining = milestone - target;
     var pctExact = Math.min(100, (target / milestone) * 100);
@@ -4629,8 +4644,7 @@ document.addEventListener('keydown', function(e){
           animate();
         } else {
           /* Pause off-screen and settle on the verified final total, so
-             a partly-visible card never sits on a mid-count number.
-             Re-entering replays the count-up to that same total. */
+             a partly-visible card never sits on a mid-count number. */
           inView = false;
           token++;
           animating = false;
@@ -4674,14 +4688,11 @@ document.addEventListener('keydown', function(e){
       try { window.localStorage.setItem('mme-visitors-total', String(value)); } catch (e) {}
       if (target === null || value !== target){
         target = value;
-        if (inView){
-          /* New verified total while on screen: count up to it. */
+        if (inView && !played){
           token++;
           animating = false;
           animate();
         } else {
-          /* Off-screen: settle on the final total now; the count-up
-             replays when the card next scrolls into view. */
           renderFinal();
         }
       }
