@@ -4217,13 +4217,13 @@ function render(){
 
   document.getElementById('certsGrid').innerHTML = CERTS.map(function(c){
     return '<a class="cert' + (c.featured ? ' featured' : '') + '" data-tilt href="' + c.url +
-      '" target="_blank" rel="noopener" aria-label="' + esc(c[lang][0] + ' — ' + t.viewCert) + '">' +
+      '" target="_blank" rel="noopener" aria-label="' + esc(c[lang][0] + ' — ' + (c.ms ? t.msOpen : t.viewCert)) + '">' +
       '<span class="cert-top"><span class="badge">' + ICONS.award + '</span>' +
       (c.featured ? '<span class="cert-flag">' + esc(t.featuredCert) + '</span>' : '') + '</span>' +
       '<h3>' + esc(c[lang][0]) + '</h3>' +
       '<p class="cert-issuer">' + esc(c[lang][1]) + '</p>' +
       (c[lang][2] ? '<span class="cert-detail">' + esc(c[lang][2]) + '</span>' : '') +
-      '<span class="cert-open">' + esc(t.viewCert) + ICONS.external + '</span></a>';
+      '<span class="cert-open">' + esc(c.ms ? t.msOpen : t.viewCert) + ICONS.external + '</span></a>';
   }).join('') +
     [['code', t.pythonBootTitle], ['bot', t.aiBootTitle]].map(function(b){
       return '<article class="cert in-progress" data-tilt>' +
