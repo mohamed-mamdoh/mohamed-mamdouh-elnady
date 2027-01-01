@@ -178,7 +178,7 @@
   @media (max-width:700px){ body::before{background-size:500px 500px} }
   main,footer{position:relative;z-index:1}
   .wrap{width:min(1140px,100% - 40px);margin-inline:auto}
-  section{scroll-margin-top:96px}
+  section[id]{scroll-margin-top:120px}
 
   /* ---------- Header ---------- */
   header{
@@ -2657,7 +2657,7 @@ body:has(.mobile-nav.open) .wa-float,body:has(.mobile-nav.open) .to-top{
 .links a.ghost{background:transparent;border:1px solid rgba(232,211,161,.6);color:var(--gold2)}
 .close{position:sticky;float:right;top:0;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer;transition:transform .3s var(--spring),background .3s;z-index:2}
 .close:hover{transform:rotate(90deg) scale(1.08);background:rgba(255,255,255,.16)}
-.navRow{display:flex;justify-content:space-between;gap:10px;margin-top:26px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
+.navRow{position:sticky;bottom:0;background:inherit;display:flex;justify-content:space-between;gap:10px;margin-top:26px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;padding-bottom:4px}
 .navRow button{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:var(--ink);font-weight:800;cursor:pointer;transition:transform .3s var(--ease),background .3s}
 .navRow button:hover{background:rgba(79,227,210,.14);transform:translateY(-2px)}
 .swap{animation:swap .45s var(--ease) both}
@@ -3814,8 +3814,8 @@ var DASH = {
     ar:['ساعة في معسكر تحليل البيانات وذكاء الأعمال','معسكر Tharaa Training المكثف (60 ساعة، نوفمبر 2026) — مكتمل: دورة حياة البيانات وجودتها، Excel التحليلي (Pivot ودوال متقدمة ولوحات)، SQL متقدم (Joins وCTEs وWindow Functions)، Power BI (Power Query وStar Schema وDAX وService)، Microsoft Fabric (Lakehouse وWarehouse وحوكمة PDPL)، مشاريع مبيعات ومالية وHR وصحية، والتحضير لشهادة PL-300.'],
     en:['hours — Data Analysis & BI Bootcamp','The intensive Tharaa Training bootcamp (60 hours, Nov 2026) — completed: data lifecycle & quality, analytical Excel (Pivot Tables, advanced functions, dashboards), advanced SQL (Joins, CTEs, Window Functions), Power BI (Power Query, Star Schema, DAX, Service), Microsoft Fabric (Lakehouse, Warehouse, PDPL governance), sales/finance/HR/health projects, and PL-300 exam prep.']},
   certs:{icon:'folder', value:7, display:'7',
-    ar:['شهادات وخطاب توصية','سبع وثائق موثقة: معسكر Tharaa وشهادته المعتمدة من منار وخطاب توصيته، وبرنامج CDELT، وشهادات Udemy وRoute Academy — وكلها مرتبطة بنسخها الأصلية على Google Drive في قسم الشهادات، بالإضافة إلى ملف Microsoft Learn الذي يضم 23 شارة و7 جوائز مسار تعليمي في Power BI.'],
-    en:['certificates & recommendation letter','Seven verified documents: the Tharaa bootcamp, its Manar-accredited certificate, and its recommendation letter, the CDELT program, and Udemy and Route Academy certificates — each linked to its original on Google Drive in the Certifications section, plus a Microsoft Learn profile with 23 Power BI badges and 7 learning-path trophies.']},
+    ar:['وثائق موثقة وخطاب توصية (إنجازات Microsoft Learn منفصلة)','سبع وثائق موثقة: معسكر Tharaa وشهادته المعتمدة من منار وخطاب توصيته، وبرنامج CDELT، وشهادات Udemy وRoute Academy — وكلها مرتبطة بنسخها الأصلية على Google Drive في قسم الشهادات، بالإضافة إلى ملف Microsoft Learn الذي يضم 23 شارة و7 جوائز مسار تعليمي في Power BI.'],
+    en:['verified documents & recommendation letter (Microsoft Learn achievements separate)','Seven verified documents: the Tharaa bootcamp, its Manar-accredited certificate, and its recommendation letter, the CDELT program, and Udemy and Route Academy certificates — each linked to its original on Google Drive in the Certifications section, plus a Microsoft Learn profile with 23 Power BI badges and 7 learning-path trophies.']},
   roles:{icon:'briefcase', value:4, display:'4',
     ar:['أدوار مهنية','من تطوير تطبيقات الموبايل إلى المبيعات والحسابات، وحاليًا أخصائي حسابات وتقارير في مكة المكرمة منذ أكتوبر 2026.'],
     en:['professional roles','From mobile app development to sales and accounts, and currently Accounts & Reporting Specialist in Makkah since October 2026.']},
@@ -3983,7 +3983,7 @@ function renderDashboard(){
 var JOURNEY_METRICS = [
   {icon:'award', value:60, suffix:'h', ar:'معسكر تحليل البيانات وذكاء الأعمال', en:'Data Analysis & BI Bootcamp'},
   {icon:'grad', value:93, suffix:'h', ar:'تدريس الرياضيات بالإنجليزية', en:'Teaching Math in English'},
-  {icon:'folder', value:7, suffix:'', ar:'شهادات وخطاب توصية', en:'certificates & recommendation'},
+  {icon:'folder', value:7, suffix:'', ar:'وثائق موثقة (إنجازات Microsoft Learn منفصلة)', en:'verified documents (Microsoft Learn separate)'},
   {icon:'layers', value:5, suffix:'', ar:'أدوات تحليل أساسية', en:'core analysis tools'}
 ];
 var JOURNEY_TL = [
